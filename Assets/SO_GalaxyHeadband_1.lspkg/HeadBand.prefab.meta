@@ -1,0 +1,231 @@
+- !<AssetImportMetadata/1666534c-cef6-8d4f-f994-0a6f9d51f3cf>
+  ImportedAssetIds:
+    ObjectPrefab: !<reference> f41509e8-a138-40c2-b3b9-43a55fa8012f
+  ImporterName: ObjectPrefabImporter
+  PrimaryAsset: !<reference> f41509e8-a138-40c2-b3b9-43a55fa8012f
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    ObjectPrefab: !<own> 90970bdd-55bc-45e8-854e-8d25e148c958
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<SceneObject/1c6073f2-6ef9-49a0-5cac-a7dd3a2fb0c8>
+  PrefabRemaps:
+    []
+  Name: Scenes
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> d3d022cf-bdcd-4561-43d4-26ee66481dd5
+  Components:
+    []
+- !<SceneObject/301909e5-4c9e-4dc6-7c6c-371525fa2ae5>
+  PrefabRemaps:
+    []
+  Name: tripo_node_e0fd4431-0982-463a-a71f-b5a1f3b7ea78
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: -0.015581, z: -0.014226}
+    Rotation: {x: -7.258616, y: -0.000000, z: 180.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 83598604-6d76-4fa8-4ff9-651d1d0d9824
+- !<SceneObject/48e61e83-1416-4e95-7032-0fb8f9770dce>
+  PrefabRemaps:
+    []
+  Name: Envmap
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 65.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> b5f06cb8-ec87-441a-53ec-28bffd377f34
+- !<LightSource/69604f32-1b34-43c9-61dc-dadca8f48d84>
+  PrefabRemaps:
+    []
+  Name: Light Source
+  Enabled: true
+  renderLayer: 1835007
+  LightType: Directional
+  Intensity: 1.000000
+  ShadowDensity: 0.440000
+  ShadowBlurRadius: 4.000000
+  ShadowTextureSize: 512
+  AutoLightSourcePosition: true
+  AutoShadowFrustumSize: true
+  AutoShadowFrustumSizeExtend: 2.000000
+  ShadowFrustumSize: 30.000000
+  ShadowFrustumNearClipPlane: 1.000000
+  ShadowFrustumFarClipPlane: 1000.000000
+  UseEnvMapFromCamera: false
+  EnvMapFromCameraMode: Auto
+  EstimationSharpness: 1.000000
+  EnvMapExposure: 1.000000
+  EnvMapRotation: 0.000000
+  DiffuseEnvTexture: !<reference> 00000000-0000-0000-0000-000000000000
+  SpecularEnvTexture: !<reference> 00000000-0000-0000-0000-000000000000
+  Color: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowColor: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}
+  DynamicEnvInputTexture: !<reference> 00000000-0000-0000-0000-000000000000
+  InnerConeAngle: 0.000000
+  OuterConeAngle: 45.000000
+  FalloffType: None
+  FalloffRange: .inf
+  ShadowType: None
+- !<RenderMeshVisual/83598604-6d76-4fa8-4ff9-651d1d0d9824>
+  PrefabRemaps:
+    []
+  Name: tripo_mesh_e0fd4431-0982-463a-a71f-b5a1f3b7ea78
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 91344ef0-c217-4d93-ae5a-97b9b8df9997
+  Mesh: !<reference> a589bca1-6d85-4021-ab16-2d34f9fc40b5
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<ObjectPrefabAssetData/90970bdd-55bc-45e8-854e-8d25e148c958>
+  Prototype: !<ObjectOwner/bf6bd082-ff15-446b-86e4-de44e44616a6>
+    PackagePath: ""
+    objects:
+      - !<own> cfc2c37d-fc31-4d9e-5773-7b127fa56216
+- !<SceneObject/97ea8418-5d7d-4bb3-58af-bb296a0cc5c9>
+  PrefabRemaps:
+    - 1c6073f2-6ef9-49a0-5cac-a7dd3a2fb0c8: 86f2a6d4-14ed-4942-4099-02317fa56b77
+    - 301909e5-4c9e-4dc6-7c6c-371525fa2ae5: 31c94a06-9a37-4fd1-477c-9c33806a94dc
+    - 83598604-6d76-4fa8-4ff9-651d1d0d9824: 9b65a160-53ae-4fe4-7129-f9881414cf5b
+    - 97ea8418-5d7d-4bb3-58af-bb296a0cc5c9: a26164fc-395b-4d1c-5070-aa6636ae7d19
+    - d3d022cf-bdcd-4561-43d4-26ee66481dd5: 28c81387-14b1-4c6e-4fb5-261644fb0e95
+  Name: SO_headband_galaxy
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 100.000000, y: 100.000000, z: 100.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 1c6073f2-6ef9-49a0-5cac-a7dd3a2fb0c8
+  Components:
+    []
+- !<LightSource/b5f06cb8-ec87-441a-53ec-28bffd377f34>
+  PrefabRemaps:
+    []
+  Name: Light Source
+  Enabled: true
+  renderLayer: 1835007
+  LightType: EnvMap
+  Intensity: 1.000000
+  ShadowDensity: 1.000000
+  ShadowBlurRadius: 0.000000
+  ShadowTextureSize: 512
+  AutoLightSourcePosition: false
+  AutoShadowFrustumSize: false
+  AutoShadowFrustumSizeExtend: 2.000000
+  ShadowFrustumSize: 30.000000
+  ShadowFrustumNearClipPlane: 1.000000
+  ShadowFrustumFarClipPlane: 1000.000000
+  UseEnvMapFromCamera: false
+  EnvMapFromCameraMode: Auto
+  EstimationSharpness: 1.000000
+  EnvMapExposure: 1.350000
+  EnvMapRotation: 62.960000
+  DiffuseEnvTexture: !<reference> 490effe2-59f2-46bb-9e3b-30db9c3700d1
+  SpecularEnvTexture: !<reference> 1daafad5-ccc6-42f3-8a1f-c1516b06cd66
+  Color: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowColor: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}
+  DynamicEnvInputTexture: !<reference> 00000000-0000-0000-0000-000000000000
+  InnerConeAngle: 0.000000
+  OuterConeAngle: 45.000000
+  FalloffType: None
+  FalloffRange: .inf
+  ShadowType: None
+- !<SceneObject/c777193e-1dfe-49c3-5bf7-33c3fd7b75a7>
+  PrefabRemaps:
+    []
+  Name: Lighting
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 48e61e83-1416-4e95-7032-0fb8f9770dce
+    - !<own> fa2cb9f1-6856-4474-5f28-ad2d2ee3856c
+  Components:
+    []
+- !<SceneObject/cfc2c37d-fc31-4d9e-5773-7b127fa56216>
+  PrefabRemaps:
+    []
+  Name: HeadBand
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> c777193e-1dfe-49c3-5bf7-33c3fd7b75a7
+    - !<own> 97ea8418-5d7d-4bb3-58af-bb296a0cc5c9
+  Components:
+    []
+- !<SceneObject/d3d022cf-bdcd-4561-43d4-26ee66481dd5>
+  PrefabRemaps:
+    []
+  Name: Scene
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 301909e5-4c9e-4dc6-7c6c-371525fa2ae5
+  Components:
+    []
+- !<SceneObject/fa2cb9f1-6856-4474-5f28-ad2d2ee3856c>
+  PrefabRemaps:
+    []
+  Name: Light
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 40.000000, y: 85.000000, z: 20.000000}
+    Rotation: {x: 70.000000, y: 10.000000, z: 150.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 69604f32-1b34-43c9-61dc-dadca8f48d84

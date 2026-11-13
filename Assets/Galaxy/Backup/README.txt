@@ -1,0 +1,1 @@
+Headband backup (2026-11-04): restore by dragging "Headband Backup" (= Object 0 > Headband 3D) and "Face Occluder Backup" back under Galaxy Head Binding, re-linking the controller input headband3D to its Headband 3D, and copying GalaxyController_backup.txt over Scripts/GalaxyController.js. Controller scene inputs then: headbandShadow 0.45.

@@ -14,8 +14,8 @@ dock:
             type: section
             current: 0
         sizes:
-          - 658
-          - 631
+          - 338
+          - 471
         type: splitter
         orientation: vertical
       - items:
@@ -32,8 +32,8 @@ dock:
             type: section
             current: 0
         sizes:
-          - 558
-          - 731
+          - 601
+          - 208
         type: splitter
         orientation: vertical
       - items:
@@ -47,9 +47,9 @@ dock:
         type: section
         current: 0
     sizes:
-      - 447
-      - 556
-      - 564
-      - 976
+      - 413
+      - 372
+      - 347
+      - 387
     type: splitter
     orientation: horizontal

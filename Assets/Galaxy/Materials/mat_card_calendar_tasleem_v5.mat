@@ -1,0 +1,117 @@
+- !<Material/d43bbf08-bdf6-4851-9992-9b102f49bc2a>
+  PackagePath: ""
+  PassesInfo:
+    - !<own> 5bd4015c-d805-4499-b347-c24eff63e6da
+- !<PassInfo/5bd4015c-d805-4499-b347-c24eff63e6da>
+  CachedProperties:
+    - Port_Depth_N004:
+        typeIdx: 1
+        value: 1.000000
+    - Port_FinalColor1_N004:
+        typeIdx: 5
+        value: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+    - Port_FinalColor2_N004:
+        typeIdx: 5
+        value: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+    - Port_FinalColor3_N004:
+        typeIdx: 5
+        value: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+    - Port_GSplatPointSize_N004:
+        typeIdx: 1
+        value: 0.000000
+    - Port_GSplatRotation_N004:
+        typeIdx: 5
+        value: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}
+    - Port_GSplatScale_N004:
+        typeIdx: 4
+        value: {x: 0.000000, y: 0.000000, z: 0.000000}
+    - Port_PrevWorldPosition_N004:
+        typeIdx: 4
+        value: {x: 0.000000, y: 0.000000, z: 0.000000}
+    - Port_RayDirection_N004:
+        typeIdx: 4
+        value: {x: 0.000000, y: 1.000000, z: 0.000000}
+    - Port_RayOrigin_N004:
+        typeIdx: 4
+        value: {x: 0.000000, y: 0.000000, z: 0.000000}
+    - Port_WorldNormal_N004:
+        typeIdx: 4
+        value: {x: 0.000000, y: 1.000000, z: 0.000000}
+    - Port_WorldPosition_N004:
+        typeIdx: 4
+        value: {x: 0.000000, y: 0.000000, z: 0.000000}
+    - Port_WorldTangent_N004:
+        typeIdx: 4
+        value: {x: 0.000000, y: 0.000000, z: 1.000000}
+  DepthWrite: false
+  DepthTest: false
+  DepthFunction: LessEqual
+  TwoSided: false
+  ColorMask: {x: true, y: true, z: true, w: true}
+  CullMode: Back
+  PolygonOffset: {x: 0.000000, y: 0.000000}
+  FrustumCulling: Auto
+  FrustumCullPad: 0.000000
+  InstanceCount: 1
+  Defines:
+    []
+  BlendMode: Normal
+  Properties:
+    baseTex:
+      typeIdx: 9
+      value:
+        id: fc6a51b0-a450-4011-84b5-c9c05ff044c9
+        sampler:
+          filteringMode: Bilinear
+          wrapModeU: ClampToEdge
+          wrapModeV: ClampToEdge
+          wrapModeW: ClampToEdge
+          borderColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+          mipmaps: false
+        type: Texture2D
+    partsTex:
+      typeIdx: 9
+      value:
+        id: 68250c45-297c-424a-b59f-dc762a3c7f72
+        sampler:
+          filteringMode: Bilinear
+          wrapModeU: ClampToEdge
+          wrapModeV: ClampToEdge
+          wrapModeW: ClampToEdge
+          borderColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+          mipmaps: false
+        type: Texture2D
+    PreviewEnabled:
+      typeIdx: 0
+      value: 0
+    baseColor:
+      typeIdx: 5
+      value: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+    iconRect:
+      typeIdx: 5
+      value: {x: 0.059900, y: 0.212766, z: 0.267887, w: 0.659574}
+    iconColor:
+      typeIdx: 5
+      value: {x: 0.439216, y: 0.262745, z: 0.090196, w: 1.000000}
+    iconPivot:
+      typeIdx: 5
+      value: {x: 0.496000, y: 0.166667, z: 0.000000, w: 0.000000}
+    iconMode:
+      typeIdx: 1
+      value: 6.000000
+    iconAspect:
+      typeIdx: 1
+      value: 0.992063
+    iconAmount:
+      typeIdx: 1
+      value: 1.000000
+    iconSpeed:
+      typeIdx: 1
+      value: 1.000000
+    iconPhase:
+      typeIdx: 1
+      value: 0.000000
+    iconKick:
+      typeIdx: 1
+      value: 0.000000
+  Pass: !<reference> cad22211-1c31-4f2f-995d-839b2e9e741f

@@ -1,0 +1,43 @@
+- !<ObjectPrefab/4eae5bac-3821-4029-bf0b-5ce5238480ec>
+  PackagePath: ""
+  objects:
+    - !<own> 6621fff9-aec1-4d3d-ba75-74651a51ea42
+  LazyLoading: false
+  RetainAssets: true
+  PreviewEnvironment: !<reference> 00000000-0000-0000-0000-000000000000
+- !<SceneObject/6621fff9-aec1-4d3d-ba75-74651a51ea42>
+  PrefabRemaps:
+    - 6621fff9-aec1-4d3d-ba75-74651a51ea42: 6621fff9-aec1-4d3d-458a-8b9ae5ae15bd
+    - ff782e32-1d38-4a22-836c-15579189a6b6: ff782e32-1d38-4a22-7c93-eaa86e765949
+  Name: Face Occluder Backup
+  Enabled: true
+  Layers: 33
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> ff782e32-1d38-4a22-836c-15579189a6b6
+- !<RenderMeshVisual/ff782e32-1d38-4a22-836c-15579189a6b6>
+  PrefabRemaps:
+    []
+  Name: Render Mesh Visual
+  Enabled: true
+  RenderOrder: -1
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 73cfc747-1e18-428a-be66-f8d2578b6190
+  Mesh: !<reference> 7be7518c-a514-4618-b050-d915d51cfbf7
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}

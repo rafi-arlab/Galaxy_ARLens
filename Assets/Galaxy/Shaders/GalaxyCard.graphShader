@@ -1,0 +1,791 @@
+SchemaVersion: 1
+Nodes:
+  ChildNodes:
+    Node0:
+      DependencyIndex: 0
+      LevelID: 5
+      NodeCount: 0
+      NodeType: 1
+      Ports:
+        Channels:
+          ItemIndex: 1
+          ItemList: "xyzw : rgba : xyz : rgb : xy : x"
+        Default:
+          Variable: [1.0, 1.0, 1.0, 1.0]
+        EnableMax:
+          Variable: false
+        EnableMin:
+          Variable: false
+        Group:
+          String: "Card"
+        Max:
+          Variable: 1.0
+        Min:
+          Variable: 0.0
+        Output:
+          IOType: 1
+          Variable: [0.0, 0.0, 0.0, 0.0]
+        ScriptName:
+          String: "baseColor"
+        SortIndex:
+          Variable: 0
+        Step:
+          Variable: 0.009999999776482582
+        Title:
+          String: "Color"
+        Tooltip:
+          String: "alpha is driven by GalaxyController"
+      PositionX: -700
+      PositionY: -260
+      TemplateID: nodes_inputs_parameters_float
+      Title1: Float Parameter
+      Title2: "Color"
+    Node1:
+      DependencyIndex: 1
+      LevelID: 6
+      NodeCount: 0
+      NodeType: 1
+      Ports:
+        Channels:
+          ItemIndex: 1
+          ItemList: "xyzw : rgba : xyz : rgb : xy : x"
+        Default:
+          Variable: [0.0, 0.0, 1.0, 1.0]
+        EnableMax:
+          Variable: false
+        EnableMin:
+          Variable: false
+        Group:
+          String: "Icon"
+        Max:
+          Variable: 1.0
+        Min:
+          Variable: 0.0
+        Output:
+          IOType: 1
+          Variable: [0.0, 0.0, 0.0, 0.0]
+        ScriptName:
+          String: "iconRect"
+        SortIndex:
+          Variable: 1
+        Step:
+          Variable: 0.009999999776482582
+        Title:
+          String: "Rect"
+        Tooltip:
+          String: "parts crop in card UV: u0, v0, u1, v1 (set per card)"
+      PositionX: -700
+      PositionY: -140
+      TemplateID: nodes_inputs_parameters_float
+      Title1: Float Parameter
+      Title2: "Rect"
+    Node2:
+      DependencyIndex: 2
+      LevelID: 7
+      NodeCount: 0
+      NodeType: 1
+      Ports:
+        Channels:
+          ItemIndex: 1
+          ItemList: "xyzw : rgba : xyz : rgb : xy : x"
+        Default:
+          Variable: [1.0, 1.0, 1.0, 1.0]
+        EnableMax:
+          Variable: false
+        EnableMin:
+          Variable: false
+        Group:
+          String: "Icon"
+        Max:
+          Variable: 1.0
+        Min:
+          Variable: 0.0
+        Output:
+          IOType: 1
+          Variable: [0.0, 0.0, 0.0, 0.0]
+        ScriptName:
+          String: "iconColor"
+        SortIndex:
+          Variable: 2
+        Step:
+          Variable: 0.009999999776482582
+        Title:
+          String: "Color"
+        Tooltip:
+          String: "icon line colour"
+      PositionX: -700
+      PositionY: -20
+      TemplateID: nodes_inputs_parameters_float
+      Title1: Float Parameter
+      Title2: "Color"
+    Node3:
+      DependencyIndex: 3
+      LevelID: 8
+      NodeCount: 0
+      NodeType: 1
+      Ports:
+        Channels:
+          ItemIndex: 1
+          ItemList: "xyzw : rgba : xyz : rgb : xy : x"
+        Default:
+          Variable: [0.5, 0.5, 0.0, 1.0]
+        EnableMax:
+          Variable: false
+        EnableMin:
+          Variable: false
+        Group:
+          String: "Icon"
+        Max:
+          Variable: 1.0
+        Min:
+          Variable: 0.0
+        Output:
+          IOType: 1
+          Variable: [0.0, 0.0, 0.0, 0.0]
+        ScriptName:
+          String: "iconPivot"
+        SortIndex:
+          Variable: 3
+        Step:
+          Variable: 0.009999999776482582
+        Title:
+          String: "Pivot"
+        Tooltip:
+          String: "xy: swing / squash pivot in the crop (y up); zw: phone ring centre"
+      PositionX: -700
+      PositionY: 100
+      TemplateID: nodes_inputs_parameters_float
+      Title1: Float Parameter
+      Title2: "Pivot"
+    Node4:
+      DependencyIndex: 4
+      LevelID: 9
+      NodeCount: 0
+      NodeType: 1
+      Ports:
+        Channels:
+          ItemIndex: 5
+          ItemList: "xyzw : rgba : xyz : rgb : xy : x"
+        Default:
+          Variable: [0.0, 0.0, 0.0, 0.0]
+        EnableMax:
+          Variable: true
+        EnableMin:
+          Variable: true
+        Group:
+          String: "Icon"
+        Max:
+          Variable: 7.0
+        Min:
+          Variable: 0.0
+        Output:
+          IOType: 1
+          Variable: [0.0, 0.0, 0.0, 0.0]
+        ScriptName:
+          String: "iconMode"
+        SortIndex:
+          Variable: 4
+        Step:
+          Variable: 0.009999999776482582
+        Title:
+          String: "Mode"
+        Tooltip:
+          String: "0 swing, 1 hop, 2 audio bars, 3 pop, 4 phone, 5 chat, 6 calendar, 7 person"
+      PositionX: -700
+      PositionY: 220
+      TemplateID: nodes_inputs_parameters_float
+      Title1: Float Parameter
+      Title2: "Mode"
+    Node5:
+      DependencyIndex: 5
+      LevelID: 10
+      NodeCount: 0
+      NodeType: 1
+      Ports:
+        Channels:
+          ItemIndex: 5
+          ItemList: "xyzw : rgba : xyz : rgb : xy : x"
+        Default:
+          Variable: [1.0, 0.0, 0.0, 0.0]
+        EnableMax:
+          Variable: true
+        EnableMin:
+          Variable: true
+        Group:
+          String: "Icon"
+        Max:
+          Variable: 10.0
+        Min:
+          Variable: 0.1
+        Output:
+          IOType: 1
+          Variable: [0.0, 0.0, 0.0, 0.0]
+        ScriptName:
+          String: "iconAspect"
+        SortIndex:
+          Variable: 5
+        Step:
+          Variable: 0.009999999776482582
+        Title:
+          String: "Crop Aspect"
+        Tooltip:
+          String: "crop width / height in pixels"
+      PositionX: -700
+      PositionY: 340
+      TemplateID: nodes_inputs_parameters_float
+      Title1: Float Parameter
+      Title2: "Crop Aspect"
+    Node6:
+      DependencyIndex: 6
+      LevelID: 11
+      NodeCount: 0
+      NodeType: 1
+      Ports:
+        Channels:
+          ItemIndex: 5
+          ItemList: "xyzw : rgba : xyz : rgb : xy : x"
+        Default:
+          Variable: [1.0, 0.0, 0.0, 0.0]
+        EnableMax:
+          Variable: true
+        EnableMin:
+          Variable: true
+        Group:
+          String: "Icon"
+        Max:
+          Variable: 2.0
+        Min:
+          Variable: 0.0
+        Output:
+          IOType: 1
+          Variable: [0.0, 0.0, 0.0, 0.0]
+        ScriptName:
+          String: "iconAmount"
+        SortIndex:
+          Variable: 6
+        Step:
+          Variable: 0.009999999776482582
+        Title:
+          String: "Amount"
+        Tooltip:
+          String: "size of the motion"
+      PositionX: -700
+      PositionY: 460
+      TemplateID: nodes_inputs_parameters_float
+      Title1: Float Parameter
+      Title2: "Amount"
+    Node7:
+      DependencyIndex: 7
+      LevelID: 12
+      NodeCount: 0
+      NodeType: 1
+      Ports:
+        Channels:
+          ItemIndex: 5
+          ItemList: "xyzw : rgba : xyz : rgb : xy : x"
+        Default:
+          Variable: [1.0, 0.0, 0.0, 0.0]
+        EnableMax:
+          Variable: true
+        EnableMin:
+          Variable: true
+        Group:
+          String: "Icon"
+        Max:
+          Variable: 4.0
+        Min:
+          Variable: 0.0
+        Output:
+          IOType: 1
+          Variable: [0.0, 0.0, 0.0, 0.0]
+        ScriptName:
+          String: "iconSpeed"
+        SortIndex:
+          Variable: 7
+        Step:
+          Variable: 0.009999999776482582
+        Title:
+          String: "Speed"
+        Tooltip:
+          String: "speed of the motion"
+      PositionX: -700
+      PositionY: 580
+      TemplateID: nodes_inputs_parameters_float
+      Title1: Float Parameter
+      Title2: "Speed"
+    Node8:
+      DependencyIndex: 8
+      LevelID: 13
+      NodeCount: 0
+      NodeType: 1
+      Ports:
+        Channels:
+          ItemIndex: 5
+          ItemList: "xyzw : rgba : xyz : rgb : xy : x"
+        Default:
+          Variable: [0.0, 0.0, 0.0, 0.0]
+        EnableMax:
+          Variable: true
+        EnableMin:
+          Variable: true
+        Group:
+          String: "Icon"
+        Max:
+          Variable: 7.0
+        Min:
+          Variable: 0.0
+        Output:
+          IOType: 1
+          Variable: [0.0, 0.0, 0.0, 0.0]
+        ScriptName:
+          String: "iconPhase"
+        SortIndex:
+          Variable: 8
+        Step:
+          Variable: 0.009999999776482582
+        Title:
+          String: "Phase"
+        Tooltip:
+          String: "per-card offset, set by script"
+      PositionX: -700
+      PositionY: 700
+      TemplateID: nodes_inputs_parameters_float
+      Title1: Float Parameter
+      Title2: "Phase"
+    Node9:
+      DependencyIndex: 9
+      LevelID: 14
+      NodeCount: 0
+      NodeType: 1
+      Ports:
+        Channels:
+          ItemIndex: 5
+          ItemList: "xyzw : rgba : xyz : rgb : xy : x"
+        Default:
+          Variable: [0.0, 0.0, 0.0, 0.0]
+        EnableMax:
+          Variable: true
+        EnableMin:
+          Variable: true
+        Group:
+          String: "Icon"
+        Max:
+          Variable: 1.0
+        Min:
+          Variable: 0.0
+        Output:
+          IOType: 1
+          Variable: [0.0, 0.0, 0.0, 0.0]
+        ScriptName:
+          String: "iconKick"
+        SortIndex:
+          Variable: 9
+        Step:
+          Variable: 0.009999999776482582
+        Title:
+          String: "Kick"
+        Tooltip:
+          String: "buzz envelope from script: shakes harder"
+      PositionX: -700
+      PositionY: 820
+      TemplateID: nodes_inputs_parameters_float
+      Title1: Float Parameter
+      Title2: "Kick"
+    Node10:
+      DependencyIndex: 10
+      LevelID: 15
+      NodeCount: 0
+      NodeType: 1
+      Ports:
+        DepthMap:
+          Variable: false
+        ExtraOutputs:
+          Variable: false
+        Group:
+          String: "Textures"
+        PixelSize:
+          IOType: 1
+          Variable: [0.0, 0.0]
+        ScriptName:
+          String: baseTex
+        SortIndex:
+          Variable: 10
+        Texture:
+          ClassType2: TEXTURE_OBJECT_2D
+          IOType: 1
+        TextureSize:
+          IOType: 1
+          Variable: [0.0, 0.0]
+        Title:
+          String: "Card"
+        Tooltip:
+          String: ""
+      PositionX: -700
+      PositionY: 940
+      TemplateID: nodes_inputs_parameters_texture2d_object
+      TemplateVersionMinor: 1
+      Title1: Texture 2D Object Parameter
+      Title2: "Card"
+    Node11:
+      DependencyIndex: 11
+      LevelID: 16
+      NodeCount: 0
+      NodeType: 1
+      Ports:
+        DepthMap:
+          Variable: false
+        ExtraOutputs:
+          Variable: false
+        Group:
+          String: "Textures"
+        PixelSize:
+          IOType: 1
+          Variable: [0.0, 0.0]
+        ScriptName:
+          String: partsTex
+        SortIndex:
+          Variable: 11
+        Texture:
+          ClassType2: TEXTURE_OBJECT_2D
+          IOType: 1
+        TextureSize:
+          IOType: 1
+          Variable: [0.0, 0.0]
+        Title:
+          String: "Icon Parts"
+        Tooltip:
+          String: ""
+      PositionX: -700
+      PositionY: 1060
+      TemplateID: nodes_inputs_parameters_texture2d_object
+      TemplateVersionMinor: 1
+      Title1: Texture 2D Object Parameter
+      Title2: "Icon Parts"
+    Node12:
+      DependencyIndex: 12
+      LevelID: 0
+      NodeCount: 0
+      NodeType: 1
+      Ports:
+        Code:
+          ClassType1: TEXT
+          String: |-
+            // Galaxy Card - a notification card whose icon moves all the time: bells swing, the phone rings, chat bubbles
+            // pop while their dots type, voice bars bounce, the calendar bounces while its days pop, the person jumps.
+            // baseTex: the card with the moving parts painted out. partsTex: a small crop holding the parts:
+            //   A = part coverage, R = part index (idx+0.5)/8, G/B = that part's centre (crop space, y up),
+            //   with R/G/B filled for every pixel by the nearest part (so a moved pixel knows which part it belongs to).
+            //   In modes 5-7 part 0 is the container (bubble / calendar frame / body) and the rest ride on it; the top 6%
+            //   of the crop is a table of 8 flat cells, cell i holding part i's centre in G/B.
+            // baseColor.a is the card's fade (GalaxyController).
+            //@meta depthWrite=false
+
+            input_texture_2d baseTex;     //@tex Textures | Card
+            input_texture_2d partsTex;    //@tex Textures | Icon Parts
+            input_vec4 baseColor;         //@ Card | Color | 1,1,1 | alpha is driven by GalaxyController
+            input_vec4 iconRect;          //@ Icon | Rect | 0,0,1 | parts crop in card UV: u0, v0, u1, v1 (set per card)
+            input_vec4 iconColor;         //@ Icon | Color | 1,1,1 | icon line colour
+            input_vec4 iconPivot;         //@ Icon | Pivot | 0.5,0.5,0 | xy: swing / squash pivot in the crop (y up); zw: phone ring centre
+            input_float iconMode;         //@ Icon | Mode | 0..7 = 0 | 0 swing, 1 hop, 2 audio bars, 3 pop, 4 phone, 5 chat, 6 calendar, 7 person
+            input_float iconAspect;       //@ Icon | Crop Aspect | 0.1..10 = 1 | crop width / height in pixels
+            input_float iconAmount;       //@ Icon | Amount | 0..2 = 1 | size of the motion
+            input_float iconSpeed;        //@ Icon | Speed | 0..4 = 1 | speed of the motion
+            input_float iconPhase;        //@ Icon | Phase | 0..7 = 0 | per-card offset, set by script
+            input_float iconKick;         //@ Icon | Kick | 0..1 = 0 | buzz envelope from script: shakes harder
+            output_vec4 result;
+
+            // Inverse of: scale by scl about piv, rotate by ang, then lift by hop (all in crop space, pixel-isotropic).
+            vec2 undoMove(vec2 q, vec2 piv, float hop, float ang, vec2 scl)
+            {
+                vec2 d = (q - piv - vec2(0.0, hop)) * vec2(iconAspect, 1.0);
+                float c = cos(ang);
+                float sn = sin(ang);
+                d = vec2(c * d.x + sn * d.y, -sn * d.x + c * d.y) / scl;
+                return piv + d / vec2(iconAspect, 1.0);
+            }
+
+            float inside(vec2 s)
+            {
+                return step(0.0, s.x) * step(s.x, 1.0) * step(0.0, s.y) * step(s.y, 1.0);
+            }
+
+            void main()
+            {
+                vec2 uv = system.getSurfaceUVCoord0();
+                vec4 base = baseTex.sample(uv);
+                float t = system.getTimeElapsed() * iconSpeed + iconPhase;
+                float k = 1.0 + 1.2 * iconKick;
+                float A = iconAmount;
+                vec2 q = (uv - iconRect.xy) / (iconRect.zw - iconRect.xy);
+                float pa = 0.0;
+                vec2 s = q;
+                float direct = 1.0;   // modes 0-4 sample the parts once at s
+
+                if (iconMode < 0.5) {
+                    // swing / ring (bells): swings around the pivot non-stop
+                    float ang = A * (0.28 * sin(t * 14.0) + 0.3 * iconKick * sin(t * 26.0));
+                    s = undoMove(q, iconPivot.xy, 0.0, ang, vec2(1.0));
+                } else if (iconMode < 3.5) {
+                    vec4 info = partsTex.sample(q);
+                    float idx = floor(info.r * 8.0);
+                    vec2 ctr = info.gb;
+                    if (iconMode < 1.5) {
+                        float h = 0.5 + 0.5 * sin(t * 6.0 - idx * 0.9);
+                        s = q - vec2(0.0, A * 0.16 * k * h);
+                    } else if (iconMode < 2.5) {
+                        // audio bars (voice note): each bar's height follows its own level
+                        float lv = 0.3 + 0.7 * abs(sin(t * (4.3 + idx * 0.6) + idx * 2.1) * sin(t * 2.7 + idx * 1.3));
+                        lv = min(1.0, lv * (0.85 + 0.3 * iconKick));
+                        s = vec2(q.x, ctr.y + (q.y - ctr.y) / max(lv, 0.05));
+                    } else {
+                        float p = 0.5 + 0.5 * sin(t * 3.0 - idx * 0.8);
+                        s = ctr + (q - ctr) / (1.0 + A * 0.35 * k * p);
+                    }
+                } else if (iconMode < 4.5) {
+                    // phone: a hard ringing rattle with a pulse, plus ring arcs pulsing out from the top-right
+                    float ang = A * (0.2 * sin(t * 40.0) + 0.1 * sin(t * 27.0 + 1.0)) * (0.75 + 0.25 * sin(t * 3.0));
+                    float pulse = 1.0 + A * 0.1 * pow(0.5 + 0.5 * sin(t * 6.0), 3.0);
+                    s = undoMove(q, iconPivot.xy, 0.0, ang, vec2(pulse));
+                    vec2 rd = (q - iconPivot.zw) * vec2(iconAspect, 1.0);       // crop-height units
+                    float r = length(rd);
+                    float th = atan(rd.y, rd.x);
+                    float wedge = smoothstep(-0.2, 0.15, th) * (1.0 - smoothstep(1.45, 1.8, th));
+                    float arcs = 0.0;
+                    for (int i = 0; i < 2; i++) {
+                        float f = fract(t * 0.9 + float(i) * 0.5);
+                        float ri = 0.07 + f * 0.2;
+                        arcs += (1.0 - smoothstep(0.012, 0.022, abs(r - ri))) * (1.0 - f) * smoothstep(0.0, 0.15, f);
+                    }
+                    pa = max(pa, clamp(arcs, 0.0, 1.0) * wedge * clamp(A, 0.0, 1.0));
+                } else {
+                    // modes 5-7: the whole icon moves (part 0 = container), the other parts add their own motion on top
+                    float hop = 0.0;
+                    float ang = 0.0;
+                    vec2 scl = vec2(1.0);
+                    if (iconMode < 5.5) {
+                        // chat: the bubble pops and wiggles
+                        float b = 0.5 + 0.5 * sin(t * 3.2);
+                        scl = vec2(1.0 + A * 0.12 * b * b);
+                        ang = A * 0.14 * sin(t * 2.3);
+                    } else {
+                        // calendar / person: bounce off the bottom with a squash on landing, and sway
+                        float ph = t * (iconMode < 6.5 ? 3.2 : 2.6);
+                        float up = abs(sin(ph));
+                        hop = A * (iconMode < 6.5 ? 0.13 : 0.15) * up;
+                        float squash = (1.0 - smoothstep(0.0, 0.35, up)) * A * 0.12;
+                        scl = vec2(1.0 + squash, 1.0 - squash);
+                        ang = A * (iconMode < 6.5 ? 0.1 : 0.14) * sin(ph * 0.5);
+                    }
+                    vec2 s0 = undoMove(q, iconPivot.xy, hop, ang, scl);
+                    direct = 0.0;
+                    if (inside(s0) > 0.5) {
+                        // the container itself (bubble / frame / body)
+                        vec4 c0 = partsTex.sample(s0);
+                        pa = c0.a * (1.0 - step(0.5, abs(c0.r * 8.0 - 0.5)));
+                        // every other part, moved about its own centre (read from the table in the crop's top band)
+                        for (int j = 1; j < 7; j++) {
+                            float fj = float(j);
+                            vec2 ctr = partsTex.sample(vec2((fj + 0.5) / 8.0, 0.97)).gb;
+                            vec2 sj = s0;
+                            if (iconMode < 5.5) {
+                                // typing dots: a big bouncy wave, each dot swelling as it jumps
+                                float h = pow(0.5 + 0.5 * sin(t * 7.0 - fj * 1.1), 2.0);
+                                sj = ctr + (s0 - ctr - vec2(0.0, A * 0.13 * k * h)) / (1.0 + 0.45 * A * h);
+                            } else if (iconMode < 6.5) {
+                                // calendar days: pop big one after another
+                                float p = pow(0.5 + 0.5 * sin(t * 4.0 - fj * 0.9), 3.0);
+                                sj = ctr + (s0 - ctr) / (1.0 + A * 0.6 * k * p);
+                            } else {
+                                // person's head: an extra bob on top of the jump
+                                sj = s0 - vec2(0.0, A * 0.05 * (0.5 + 0.5 * sin(t * 5.2)));
+                            }
+                            vec4 cj = partsTex.sample(clamp(sj, 0.0, 1.0));
+                            pa = max(pa, cj.a * inside(sj) * (1.0 - step(0.5, abs(cj.r * 8.0 - (fj + 0.5)))));
+                        }
+                    }
+                }
+                pa = max(pa, partsTex.sample(clamp(s, 0.0, 1.0)).a * inside(s) * direct);
+                vec3 col = mix(base.rgb, iconColor.rgb, pa);
+                result = vec4(col, base.a) * baseColor;
+            }
+        CustomCodeNodeAsset:
+          ClassType1: REFUID
+          String: ""
+        Description:
+          ClassType1: TEXT
+          String: ""
+        Examples:
+          ItemIndex: 0
+          ItemList: "Custom : Input/Output/Global Types : Extra Functions : Procedural Execution : Lighting Loop : System Built-In Values/Functions"
+        ID:
+          Variable: 0
+        Locked:
+          Variable: false
+        Stage:
+          ItemIndex: 1
+          ItemList: "Vertex : Pixel"
+        Title:
+          String: Custom Code
+        UseExternalFile:
+          Variable: false
+        baseColor:
+          Connection0:
+            NodeLevelID: 5
+            PortID: Output
+          Variable: [0.0, 0.0, 0.0, 0.0]
+        iconRect:
+          Connection0:
+            NodeLevelID: 6
+            PortID: Output
+          Variable: [0.0, 0.0, 0.0, 0.0]
+        iconColor:
+          Connection0:
+            NodeLevelID: 7
+            PortID: Output
+          Variable: [0.0, 0.0, 0.0, 0.0]
+        iconPivot:
+          Connection0:
+            NodeLevelID: 8
+            PortID: Output
+          Variable: [0.0, 0.0, 0.0, 0.0]
+        iconMode:
+          Connection0:
+            NodeLevelID: 9
+            PortID: Output
+          Variable: 0.0
+        iconAspect:
+          Connection0:
+            NodeLevelID: 10
+            PortID: Output
+          Variable: 0.0
+        iconAmount:
+          Connection0:
+            NodeLevelID: 11
+            PortID: Output
+          Variable: 0.0
+        iconSpeed:
+          Connection0:
+            NodeLevelID: 12
+            PortID: Output
+          Variable: 0.0
+        iconPhase:
+          Connection0:
+            NodeLevelID: 13
+            PortID: Output
+          Variable: 0.0
+        iconKick:
+          Connection0:
+            NodeLevelID: 14
+            PortID: Output
+          Variable: 0.0
+        baseTex:
+          ClassType2: TEXTURE_OBJECT_2D
+          Connection0:
+            NodeLevelID: 15
+            PortID: Texture
+        partsTex:
+          ClassType2: TEXTURE_OBJECT_2D
+          Connection0:
+            NodeLevelID: 16
+            PortID: Texture
+        ngs_Height:
+          Variable: 400
+        ngs_Version:
+          String: 0.1.0
+        result:
+          IOType: 1
+          Variable: [0.0, 0.0, 0.0, 0.0]
+      PositionX: -59
+      PositionY: 91
+      TemplateID: node_util_custom
+      TemplateVersionMinor: 2
+      Title1: Custom Code
+    Node13:
+      CommentSizeX: 0
+      CommentSizeY: 0
+      DependencyIndex: 13
+      LevelID: 4
+      NodeCount: 0
+      NodeType: 1
+      Ports:
+        Depth:
+          Variable: 1.0
+        DepthMode:
+          ItemIndex: 0
+          ItemList: "Non-Linear - Normalized [0 to 1] : Linear - Normalized [-1 to 1] : View Space - Non-Normalized [-near to -far]"
+        DontFreezeSpec:
+          Variable: false
+        FinalColor:
+          ClassType1: COLOR
+          Connection0:
+            NodeLevelID: 0
+            PortID: result
+          Variable: [1.0, 1.0, 1.0, 1.0]
+        FinalColor1:
+          ClassType1: COLOR
+          Variable: [1.0, 1.0, 1.0, 1.0]
+        FinalColor2:
+          ClassType1: COLOR
+          Variable: [1.0, 1.0, 1.0, 1.0]
+        FinalColor3:
+          ClassType1: COLOR
+          Variable: [1.0, 1.0, 1.0, 1.0]
+        GSplatPointSize:
+          Variable: 0.0
+        GSplatRotation:
+          Variable: [0.0, 0.0, 0.0, 1.0]
+        GSplatScale:
+          Variable: [0.0, 0.0, 0.0]
+        Motion Vector Pass:
+          ItemIndex: 0
+          ItemList: "Write Velocity and Depth : Discard Velocity but Write Depth : Discard Velocity and Depth"
+        Negative:
+          Variable: false
+        PrevWorldPosition:
+          Variable: [0.0, 0.0, 0.0]
+        RayDirection:
+          Variable: [0.0, 1.0, 0.0]
+        RayOrigin:
+          Variable: [0.0, 0.0, 0.0]
+        ShowPrevPos:
+          Variable: false
+        Targets:
+          ItemIndex: 0
+          ItemList: "1 : 2 : 3 : 4"
+        Type:
+          ItemIndex: 0
+          ItemList: "3D : Post Effect : Hair : Gaussian Splatting"
+        WorldNormal:
+          Variable: [0.0, 1.0, 0.0]
+        WorldPosition:
+          Variable: [0.0, 0.0, 0.0]
+        WorldTangent:
+          Variable: [0.0, 0.0, 1.0]
+        WriteDepth:
+          Variable: false
+      PositionX: 220
+      PositionY: 90
+      TemplateID: nodes_main_graph
+      Title1: Shader
+      Title2: 3D
+  IsSubGraph0: true
+  IsSubGraph1: true
+  IsSubGraph2: true
+  IsSubGraph3: true
+  IsSubGraph4: true
+  IsSubGraph5: true
+  IsSubGraph6: true
+  IsSubGraph7: true
+  IsSubGraph8: true
+  IsSubGraph9: true
+  IsSubGraph10: true
+  IsSubGraph11: true
+  IsSubGraph12: true
+  IsSubGraph13: true
+  LevelID: 0
+  NodeType: 3
+  PositionX: 0
+  PositionY: 0
+  TemplateID: nodes_main_subgraph
+  Title1: ""
+SystemID: dev.snap.shaders

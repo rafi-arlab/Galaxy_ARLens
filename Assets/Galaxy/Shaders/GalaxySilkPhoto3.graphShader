@@ -1,0 +1,862 @@
+SchemaVersion: 1
+Nodes:
+  ChildNodes:
+    Node0:
+      DependencyIndex: 0
+      LevelID: 5
+      NodeCount: 0
+      NodeType: 1
+      Ports:
+        Channels:
+          ItemIndex: 5
+          ItemList: "xyzw : rgba : xyz : rgb : xy : x"
+        Default:
+          Variable: [1.0, 0.0, 0.0, 0.0]
+        EnableMax:
+          Variable: true
+        EnableMin:
+          Variable: true
+        Group:
+          String: "Reveal"
+        Max:
+          Variable: 1.0
+        Min:
+          Variable: 0.0
+        Output:
+          IOType: 1
+          Variable: [0.0, 0.0, 0.0, 0.0]
+        ScriptName:
+          String: "revealProgress"
+        SortIndex:
+          Variable: 0
+        Step:
+          Variable: 0.009999999776482582
+        Title:
+          String: "Progress"
+        Tooltip:
+          String: "0 = hidden, 1 = fully in. Driven by GalaxyController"
+      PositionX: -700
+      PositionY: -260
+      TemplateID: nodes_inputs_parameters_float
+      Title1: Float Parameter
+      Title2: "Progress"
+    Node1:
+      DependencyIndex: 1
+      LevelID: 6
+      NodeCount: 0
+      NodeType: 1
+      Ports:
+        Channels:
+          ItemIndex: 5
+          ItemList: "xyzw : rgba : xyz : rgb : xy : x"
+        Default:
+          Variable: [0.5625, 0.0, 0.0, 0.0]
+        EnableMax:
+          Variable: true
+        EnableMin:
+          Variable: true
+        Group:
+          String: "Reveal"
+        Max:
+          Variable: 1.5
+        Min:
+          Variable: 0.3
+        Output:
+          IOType: 1
+          Variable: [0.0, 0.0, 0.0, 0.0]
+        ScriptName:
+          String: "aspect"
+        SortIndex:
+          Variable: 1
+        Step:
+          Variable: 0.009999999776482582
+        Title:
+          String: "Aspect"
+        Tooltip:
+          String: "screen width / height, set by script"
+      PositionX: -700
+      PositionY: -140
+      TemplateID: nodes_inputs_parameters_float
+      Title1: Float Parameter
+      Title2: "Aspect"
+    Node2:
+      DependencyIndex: 2
+      LevelID: 7
+      NodeCount: 0
+      NodeType: 1
+      Ports:
+        Channels:
+          ItemIndex: 5
+          ItemList: "xyzw : rgba : xyz : rgb : xy : x"
+        Default:
+          Variable: [1.0, 0.0, 0.0, 0.0]
+        EnableMax:
+          Variable: true
+        EnableMin:
+          Variable: true
+        Group:
+          String: "Ripples"
+        Max:
+          Variable: 3.0
+        Min:
+          Variable: 0.0
+        Output:
+          IOType: 1
+          Variable: [0.0, 0.0, 0.0, 0.0]
+        ScriptName:
+          String: "waveAmount"
+        SortIndex:
+          Variable: 2
+        Step:
+          Variable: 0.009999999776482582
+        Title:
+          String: "Amount"
+        Tooltip:
+          String: "how far the ribbons billow (1 = ~1.5% of the screen)"
+      PositionX: -700
+      PositionY: -20
+      TemplateID: nodes_inputs_parameters_float
+      Title1: Float Parameter
+      Title2: "Amount"
+    Node3:
+      DependencyIndex: 3
+      LevelID: 8
+      NodeCount: 0
+      NodeType: 1
+      Ports:
+        Channels:
+          ItemIndex: 5
+          ItemList: "xyzw : rgba : xyz : rgb : xy : x"
+        Default:
+          Variable: [1.0, 0.0, 0.0, 0.0]
+        EnableMax:
+          Variable: true
+        EnableMin:
+          Variable: true
+        Group:
+          String: "Ripples"
+        Max:
+          Variable: 3.0
+        Min:
+          Variable: 0.0
+        Output:
+          IOType: 1
+          Variable: [0.0, 0.0, 0.0, 0.0]
+        ScriptName:
+          String: "waveSpeed"
+        SortIndex:
+          Variable: 3
+        Step:
+          Variable: 0.009999999776482582
+        Title:
+          String: "Speed"
+        Tooltip:
+          String: "how fast the ripples travel along the ribbons"
+      PositionX: -700
+      PositionY: 100
+      TemplateID: nodes_inputs_parameters_float
+      Title1: Float Parameter
+      Title2: "Speed"
+    Node4:
+      DependencyIndex: 4
+      LevelID: 9
+      NodeCount: 0
+      NodeType: 1
+      Ports:
+        Channels:
+          ItemIndex: 5
+          ItemList: "xyzw : rgba : xyz : rgb : xy : x"
+        Default:
+          Variable: [1.0, 0.0, 0.0, 0.0]
+        EnableMax:
+          Variable: true
+        EnableMin:
+          Variable: true
+        Group:
+          String: "Ripples"
+        Max:
+          Variable: 3.0
+        Min:
+          Variable: 0.3
+        Output:
+          IOType: 1
+          Variable: [0.0, 0.0, 0.0, 0.0]
+        ScriptName:
+          String: "waveLength"
+        SortIndex:
+          Variable: 4
+        Step:
+          Variable: 0.009999999776482582
+        Title:
+          String: "Length"
+        Tooltip:
+          String: "1 = about two ripples along a ribbon on screen"
+      PositionX: -700
+      PositionY: 220
+      TemplateID: nodes_inputs_parameters_float
+      Title1: Float Parameter
+      Title2: "Length"
+    Node5:
+      DependencyIndex: 5
+      LevelID: 10
+      NodeCount: 0
+      NodeType: 1
+      Ports:
+        Channels:
+          ItemIndex: 5
+          ItemList: "xyzw : rgba : xyz : rgb : xy : x"
+        Default:
+          Variable: [-0.58, 0.0, 0.0, 0.0]
+        EnableMax:
+          Variable: true
+        EnableMin:
+          Variable: true
+        Group:
+          String: "Ripples"
+        Max:
+          Variable: 1.6
+        Min:
+          Variable: -1.6
+        Output:
+          IOType: 1
+          Variable: [0.0, 0.0, 0.0, 0.0]
+        ScriptName:
+          String: "ribbonAngle"
+        SortIndex:
+          Variable: 5
+        Step:
+          Variable: 0.009999999776482582
+        Title:
+          String: "Ribbon Angle"
+        Tooltip:
+          String: "direction the ribbons run (radians, 0 = horizontal)"
+      PositionX: -700
+      PositionY: 340
+      TemplateID: nodes_inputs_parameters_float
+      Title1: Float Parameter
+      Title2: "Ribbon Angle"
+    Node6:
+      DependencyIndex: 6
+      LevelID: 11
+      NodeCount: 0
+      NodeType: 1
+      Ports:
+        Channels:
+          ItemIndex: 5
+          ItemList: "xyzw : rgba : xyz : rgb : xy : x"
+        Default:
+          Variable: [0.45, 0.0, 0.0, 0.0]
+        EnableMax:
+          Variable: true
+        EnableMin:
+          Variable: true
+        Group:
+          String: "Sheen"
+        Max:
+          Variable: 1.5
+        Min:
+          Variable: 0.0
+        Output:
+          IOType: 1
+          Variable: [0.0, 0.0, 0.0, 0.0]
+        ScriptName:
+          String: "sheenAmount"
+        SortIndex:
+          Variable: 6
+        Step:
+          Variable: 0.009999999776482582
+        Title:
+          String: "Amount"
+        Tooltip:
+          String: "brightness of the light sliding along the folds"
+      PositionX: -700
+      PositionY: 460
+      TemplateID: nodes_inputs_parameters_float
+      Title1: Float Parameter
+      Title2: "Amount"
+    Node7:
+      DependencyIndex: 7
+      LevelID: 12
+      NodeCount: 0
+      NodeType: 1
+      Ports:
+        Channels:
+          ItemIndex: 5
+          ItemList: "xyzw : rgba : xyz : rgb : xy : x"
+        Default:
+          Variable: [1.0, 0.0, 0.0, 0.0]
+        EnableMax:
+          Variable: true
+        EnableMin:
+          Variable: true
+        Group:
+          String: "Sheen"
+        Max:
+          Variable: 3.0
+        Min:
+          Variable: 0.0
+        Output:
+          IOType: 1
+          Variable: [0.0, 0.0, 0.0, 0.0]
+        ScriptName:
+          String: "sheenSpeed"
+        SortIndex:
+          Variable: 7
+        Step:
+          Variable: 0.009999999776482582
+        Title:
+          String: "Speed"
+        Tooltip:
+          String: "how fast the sheen slides"
+      PositionX: -700
+      PositionY: 580
+      TemplateID: nodes_inputs_parameters_float
+      Title1: Float Parameter
+      Title2: "Speed"
+    Node8:
+      DependencyIndex: 8
+      LevelID: 13
+      NodeCount: 0
+      NodeType: 1
+      Ports:
+        Channels:
+          ItemIndex: 5
+          ItemList: "xyzw : rgba : xyz : rgb : xy : x"
+        Default:
+          Variable: [1.0, 0.0, 0.0, 0.0]
+        EnableMax:
+          Variable: true
+        EnableMin:
+          Variable: true
+        Group:
+          String: "Sheen"
+        Max:
+          Variable: 3.0
+        Min:
+          Variable: 0.2
+        Output:
+          IOType: 1
+          Variable: [0.0, 0.0, 0.0, 0.0]
+        ScriptName:
+          String: "sheenWidth"
+        SortIndex:
+          Variable: 8
+        Step:
+          Variable: 0.009999999776482582
+        Title:
+          String: "Width"
+        Tooltip:
+          String: "width of the sliding highlight"
+      PositionX: -700
+      PositionY: 700
+      TemplateID: nodes_inputs_parameters_float
+      Title1: Float Parameter
+      Title2: "Width"
+    Node9:
+      DependencyIndex: 9
+      LevelID: 14
+      NodeCount: 0
+      NodeType: 1
+      Ports:
+        Channels:
+          ItemIndex: 5
+          ItemList: "xyzw : rgba : xyz : rgb : xy : x"
+        Default:
+          Variable: [0.35, 0.0, 0.0, 0.0]
+        EnableMax:
+          Variable: true
+        EnableMin:
+          Variable: true
+        Group:
+          String: "Drift"
+        Max:
+          Variable: 1.0
+        Min:
+          Variable: 0.0
+        Output:
+          IOType: 1
+          Variable: [0.0, 0.0, 0.0, 0.0]
+        ScriptName:
+          String: "breathAmount"
+        SortIndex:
+          Variable: 9
+        Step:
+          Variable: 0.009999999776482582
+        Title:
+          String: "Zoom Breath"
+        Tooltip:
+          String: "slow push in and out (1 = 4%)"
+      PositionX: -700
+      PositionY: 820
+      TemplateID: nodes_inputs_parameters_float
+      Title1: Float Parameter
+      Title2: "Zoom Breath"
+    Node10:
+      DependencyIndex: 10
+      LevelID: 15
+      NodeCount: 0
+      NodeType: 1
+      Ports:
+        Channels:
+          ItemIndex: 5
+          ItemList: "xyzw : rgba : xyz : rgb : xy : x"
+        Default:
+          Variable: [0.35, 0.0, 0.0, 0.0]
+        EnableMax:
+          Variable: true
+        EnableMin:
+          Variable: true
+        Group:
+          String: "Drift"
+        Max:
+          Variable: 1.0
+        Min:
+          Variable: 0.0
+        Output:
+          IOType: 1
+          Variable: [0.0, 0.0, 0.0, 0.0]
+        ScriptName:
+          String: "driftAmount"
+        SortIndex:
+          Variable: 10
+        Step:
+          Variable: 0.009999999776482582
+        Title:
+          String: "Pan Drift"
+        Tooltip:
+          String: "slow sideways drift (1 = 2% of the screen)"
+      PositionX: -700
+      PositionY: 940
+      TemplateID: nodes_inputs_parameters_float
+      Title1: Float Parameter
+      Title2: "Pan Drift"
+    Node11:
+      DependencyIndex: 11
+      LevelID: 16
+      NodeCount: 0
+      NodeType: 1
+      Ports:
+        Channels:
+          ItemIndex: 5
+          ItemList: "xyzw : rgba : xyz : rgb : xy : x"
+        Default:
+          Variable: [0.04, 0.0, 0.0, 0.0]
+        EnableMax:
+          Variable: true
+        EnableMin:
+          Variable: true
+        Group:
+          String: "Surface"
+        Max:
+          Variable: 0.3
+        Min:
+          Variable: 0.0
+        Output:
+          IOType: 1
+          Variable: [0.0, 0.0, 0.0, 0.0]
+        ScriptName:
+          String: "grain"
+        SortIndex:
+          Variable: 11
+        Step:
+          Variable: 0.009999999776482582
+        Title:
+          String: "Fabric Grain"
+        Tooltip:
+          String: "fine satin texture"
+      PositionX: -700
+      PositionY: 1060
+      TemplateID: nodes_inputs_parameters_float
+      Title1: Float Parameter
+      Title2: "Fabric Grain"
+    Node12:
+      DependencyIndex: 12
+      LevelID: 17
+      NodeCount: 0
+      NodeType: 1
+      Ports:
+        Channels:
+          ItemIndex: 1
+          ItemList: "xyzw : rgba : xyz : rgb : xy : x"
+        Default:
+          Variable: [1.0, 0.9, 0.72, 1.0]
+        EnableMax:
+          Variable: false
+        EnableMin:
+          Variable: false
+        Group:
+          String: "Colors"
+        Max:
+          Variable: 1.0
+        Min:
+          Variable: 0.0
+        Output:
+          IOType: 1
+          Variable: [0.0, 0.0, 0.0, 0.0]
+        ScriptName:
+          String: "sheenColor"
+        SortIndex:
+          Variable: 12
+        Step:
+          Variable: 0.009999999776482582
+        Title:
+          String: "Sheen"
+        Tooltip:
+          String: "sliding highlight tint"
+      PositionX: -700
+      PositionY: 1180
+      TemplateID: nodes_inputs_parameters_float
+      Title1: Float Parameter
+      Title2: "Sheen"
+    Node13:
+      DependencyIndex: 13
+      LevelID: 18
+      NodeCount: 0
+      NodeType: 1
+      Ports:
+        DepthMap:
+          Variable: false
+        ExtraOutputs:
+          Variable: false
+        Group:
+          String: "Textures"
+        PixelSize:
+          IOType: 1
+          Variable: [0.0, 0.0]
+        ScriptName:
+          String: baseTex
+        SortIndex:
+          Variable: 13
+        Texture:
+          ClassType2: TEXTURE_OBJECT_2D
+          IOType: 1
+        TextureSize:
+          IOType: 1
+          Variable: [0.0, 0.0]
+        Title:
+          String: "Silk Base"
+        Tooltip:
+          String: ""
+      PositionX: -700
+      PositionY: 1300
+      TemplateID: nodes_inputs_parameters_texture2d_object
+      TemplateVersionMinor: 1
+      Title1: Texture 2D Object Parameter
+      Title2: "Silk Base"
+    Node14:
+      DependencyIndex: 14
+      LevelID: 0
+      NodeCount: 0
+      NodeType: 1
+      Ports:
+        Code:
+          ClassType1: TEXT
+          String: |-
+            // Galaxy Silk Photo 3 - the Galaxy chocolate silk, clean satin only (no sparkle of any kind), ANIMATED.
+            // baseTex: the original silk art with every sparkle removed, stored at 540x960 (satin is smooth).
+            // Sparkles are a separate layer; nothing in this shader draws them.
+            // Motion: ripples that travel along the ribbons (the cloth billows), a sheen that slides along the folds,
+            // and a slow breathing zoom + drift.
+            // Pours in from the top-left corner to the bottom-right (revealProgress).
+            //@meta depthWrite=false
+
+            input_texture_2d baseTex;     //@tex Textures | Silk Base
+            input_float revealProgress;   //@ Reveal | Progress | 0..1 = 1 | 0 = hidden, 1 = fully in. Driven by GalaxyController
+            input_float aspect;           //@ Reveal | Aspect | 0.3..1.5 = 0.5625 | screen width / height, set by script
+            input_float waveAmount;       //@ Ripples | Amount | 0..3 = 1 | how far the ribbons billow (1 = ~1.5% of the screen)
+            input_float waveSpeed;        //@ Ripples | Speed | 0..3 = 1 | how fast the ripples travel along the ribbons
+            input_float waveLength;       //@ Ripples | Length | 0.3..3 = 1 | 1 = about two ripples along a ribbon on screen
+            input_float ribbonAngle;      //@ Ripples | Ribbon Angle | -1.6..1.6 = -0.58 | direction the ribbons run (radians, 0 = horizontal)
+            input_float sheenAmount;      //@ Sheen | Amount | 0..1.5 = 0.45 | brightness of the light sliding along the folds
+            input_float sheenSpeed;       //@ Sheen | Speed | 0..3 = 1 | how fast the sheen slides
+            input_float sheenWidth;       //@ Sheen | Width | 0.2..3 = 1 | width of the sliding highlight
+            input_float breathAmount;     //@ Drift | Zoom Breath | 0..1 = 0.35 | slow push in and out (1 = 4%)
+            input_float driftAmount;      //@ Drift | Pan Drift | 0..1 = 0.35 | slow sideways drift (1 = 2% of the screen)
+            input_float grain;            //@ Surface | Fabric Grain | 0..0.3 = 0.04 | fine satin texture
+            input_vec4 sheenColor;        //@ Colors | Sheen | 1.0,0.9,0.72 | sliding highlight tint
+            output_vec4 result;
+
+            float hash1(vec2 p)
+            {
+                vec3 p3 = fract(vec3(p.x, p.y, p.x) * 0.1031);
+                p3 += dot(p3, p3.yzx + 33.33);
+                return fract((p3.x + p3.y) * p3.z);
+            }
+
+            // Pouring front shared by every silk layer (GalaxySilkPhoto / GalaxySilkBand / GalaxyWipe), in screen space.
+            // Returns >0 where covered. The front runs from the top-left corner (0) to the bottom-right (1); while it pours
+            // it carries soft uneven tongues and a few leading drips that drift slowly along it.
+            float pourFront(vec2 suv, float pr, float t)
+            {
+                float s = (suv.x * aspect + (1.0 - suv.y)) / (aspect + 1.0);
+                float q = suv.x * aspect - (1.0 - suv.y);
+                float env = sin(3.14159 * pr);
+                float tongues = 0.02 * sin(q * 7.0 + t * 0.9) + 0.012 * sin(q * 13.0 - t * 1.3 + 1.7)
+                              + 0.035 * pow(0.5 + 0.5 * sin(q * 4.3 + t * 0.5 + 2.0), 8.0)
+                              + 0.02 * pow(0.5 + 0.5 * sin(q * 9.1 - t * 0.7), 10.0);
+                return pr * 1.2 - 0.1 - s + tongues * env;
+            }
+
+            // Thick liquid edge: a glossy rim on the lip, a little shade just behind it, and a soft shadow cast just
+            // ahead of it onto whatever is underneath (only where this layer is about to cover).
+            vec4 pourComposite(vec3 col, float cover, float d, vec3 lip, float lipAmt)
+            {
+                float m = smoothstep(0.0, 0.006, d);
+                float rim = m * (1.0 - smoothstep(0.006, 0.03, d));
+                float body = smoothstep(0.025, 0.05, d) * (1.0 - smoothstep(0.05, 0.11, d));
+                col = mix(col, lip, rim * lipAmt);
+                col *= 1.0 - 0.12 * body;
+                float a = m * cover;
+                float sh = 0.22 * smoothstep(-0.035, 0.0, d) * (1.0 - m) * cover;
+                float outA = a + (1.0 - a) * sh;
+                return vec4(col * a / max(outA, 0.0001), outA);
+            }
+
+            void main()
+            {
+                vec2 suv = system.getSurfaceUVCoord0();
+                float t = system.getTimeElapsed();
+
+                // cover-fit the 9:16 art on any screen (crop, never stretch)
+                float artAspect = 0.5625;
+                vec2 tuv = suv;
+                if (aspect < artAspect) tuv.x = 0.5 + (suv.x - 0.5) * aspect / artAspect;
+                else tuv.y = 0.5 + (suv.y - 0.5) * artAspect / aspect;
+
+                // breathing zoom + slow drift (always zoomed in a little so ripples never reveal an edge)
+                float zoom = 1.06 + 0.04 * breathAmount * sin(t * 0.21);
+                vec2 drift = 0.02 * driftAmount * vec2(sin(t * 0.13), 0.6 * sin(t * 0.17 + 1.3));
+                tuv = 0.5 + (tuv - 0.5) / zoom + drift;
+
+                // travelling ripples: waves run ALONG the ribbons and push the cloth ACROSS them
+                vec2 along = vec2(cos(ribbonAngle), sin(ribbonAngle));
+                vec2 across = vec2(-along.y, along.x);
+                vec2 p = vec2(tuv.x * artAspect, tuv.y);          // isotropic image space
+                float sa = dot(p, along) / (0.55 * waveLength);
+                float sc = dot(p, across) / (0.55 * waveLength);
+                float ws = t * waveSpeed;
+                float w1 = sin(sa * 6.2831 - ws * 1.1 + sc * 1.7);
+                float w2 = sin(sa * 11.0 - ws * 1.7 - sc * 2.9 + 1.9);
+                float w3 = sin(sc * 4.0 + ws * 0.6 + sa * 2.0 + 4.1);
+                vec2 disp = across * (0.6 * w1 + 0.3 * w2 + 0.25 * w3) * 0.015 * waveAmount
+                          + along * (0.4 * w2) * 0.008 * waveAmount;
+                tuv += vec2(disp.x / artAspect, disp.y);
+                // pour: right behind the front the satin is drawn along the flow, as if still sliding in
+                float pr = clamp(revealProgress, 0.0, 1.0);
+                float d = pourFront(suv, pr, t);
+                float pull = 0.03 * pow(1.0 - clamp(d / 0.14, 0.0, 1.0), 2.0) * step(0.0, d) * sin(3.14159 * pr);
+                tuv += vec2(-0.7071 / artAspect, 0.7071) * pull;
+                tuv = clamp(tuv, 0.0, 1.0);
+
+                vec3 col = baseTex.sample(tuv).rgb;
+
+                // fine fabric grain, riding with the cloth
+                float n = hash1(floor(tuv * vec2(1080.0, 1920.0)));
+                col *= 1.0 + grain * (n - 0.5);
+
+                // slope of the ripple lights the cloth as it billows (crests catch light, troughs dim)
+                float slope = 0.6 * cos(sa * 6.2831 - ws * 1.1 + sc * 1.7) + 0.3 * cos(sa * 11.0 - ws * 1.7 - sc * 2.9 + 1.9);
+                float lum = dot(col, vec3(0.299, 0.587, 0.114));
+                col *= 1.0 + 0.12 * waveAmount * slope;
+
+                // sheen sliding along the ribbons, strongest on the already-bright satin
+                float sp = dot(p, along) * 3.0 / sheenWidth - t * 0.35 * sheenSpeed + 0.8 * sin(dot(p, across) * 3.0);
+                float band = pow(0.5 + 0.5 * sin(sp * 6.2831), 6.0);
+                col += sheenColor.rgb * band * sheenAmount * smoothstep(0.18, 0.7, lum);
+
+                // reveal: chocolate pours in from the top-left corner (same front as the other silk layers)
+                result = pourComposite(col, 1.0, d, sheenColor.rgb, 0.3);
+            }
+        CustomCodeNodeAsset:
+          ClassType1: REFUID
+          String: ""
+        Description:
+          ClassType1: TEXT
+          String: ""
+        Examples:
+          ItemIndex: 0
+          ItemList: "Custom : Input/Output/Global Types : Extra Functions : Procedural Execution : Lighting Loop : System Built-In Values/Functions"
+        ID:
+          Variable: 0
+        Locked:
+          Variable: false
+        Stage:
+          ItemIndex: 1
+          ItemList: "Vertex : Pixel"
+        Title:
+          String: Custom Code
+        UseExternalFile:
+          Variable: false
+        revealProgress:
+          Connection0:
+            NodeLevelID: 5
+            PortID: Output
+          Variable: 0.0
+        aspect:
+          Connection0:
+            NodeLevelID: 6
+            PortID: Output
+          Variable: 0.0
+        waveAmount:
+          Connection0:
+            NodeLevelID: 7
+            PortID: Output
+          Variable: 0.0
+        waveSpeed:
+          Connection0:
+            NodeLevelID: 8
+            PortID: Output
+          Variable: 0.0
+        waveLength:
+          Connection0:
+            NodeLevelID: 9
+            PortID: Output
+          Variable: 0.0
+        ribbonAngle:
+          Connection0:
+            NodeLevelID: 10
+            PortID: Output
+          Variable: 0.0
+        sheenAmount:
+          Connection0:
+            NodeLevelID: 11
+            PortID: Output
+          Variable: 0.0
+        sheenSpeed:
+          Connection0:
+            NodeLevelID: 12
+            PortID: Output
+          Variable: 0.0
+        sheenWidth:
+          Connection0:
+            NodeLevelID: 13
+            PortID: Output
+          Variable: 0.0
+        breathAmount:
+          Connection0:
+            NodeLevelID: 14
+            PortID: Output
+          Variable: 0.0
+        driftAmount:
+          Connection0:
+            NodeLevelID: 15
+            PortID: Output
+          Variable: 0.0
+        grain:
+          Connection0:
+            NodeLevelID: 16
+            PortID: Output
+          Variable: 0.0
+        sheenColor:
+          Connection0:
+            NodeLevelID: 17
+            PortID: Output
+          Variable: [0.0, 0.0, 0.0, 0.0]
+        baseTex:
+          ClassType2: TEXTURE_OBJECT_2D
+          Connection0:
+            NodeLevelID: 18
+            PortID: Texture
+        ngs_Height:
+          Variable: 400
+        ngs_Version:
+          String: 0.1.0
+        result:
+          IOType: 1
+          Variable: [0.0, 0.0, 0.0, 0.0]
+      PositionX: -59
+      PositionY: 91
+      TemplateID: node_util_custom
+      TemplateVersionMinor: 2
+      Title1: Custom Code
+    Node15:
+      CommentSizeX: 0
+      CommentSizeY: 0
+      DependencyIndex: 15
+      LevelID: 4
+      NodeCount: 0
+      NodeType: 1
+      Ports:
+        Depth:
+          Variable: 1.0
+        DepthMode:
+          ItemIndex: 0
+          ItemList: "Non-Linear - Normalized [0 to 1] : Linear - Normalized [-1 to 1] : View Space - Non-Normalized [-near to -far]"
+        DontFreezeSpec:
+          Variable: false
+        FinalColor:
+          ClassType1: COLOR
+          Connection0:
+            NodeLevelID: 0
+            PortID: result
+          Variable: [1.0, 1.0, 1.0, 1.0]
+        FinalColor1:
+          ClassType1: COLOR
+          Variable: [1.0, 1.0, 1.0, 1.0]
+        FinalColor2:
+          ClassType1: COLOR
+          Variable: [1.0, 1.0, 1.0, 1.0]
+        FinalColor3:
+          ClassType1: COLOR
+          Variable: [1.0, 1.0, 1.0, 1.0]
+        GSplatPointSize:
+          Variable: 0.0
+        GSplatRotation:
+          Variable: [0.0, 0.0, 0.0, 1.0]
+        GSplatScale:
+          Variable: [0.0, 0.0, 0.0]
+        Motion Vector Pass:
+          ItemIndex: 0
+          ItemList: "Write Velocity and Depth : Discard Velocity but Write Depth : Discard Velocity and Depth"
+        Negative:
+          Variable: false
+        PrevWorldPosition:
+          Variable: [0.0, 0.0, 0.0]
+        RayDirection:
+          Variable: [0.0, 1.0, 0.0]
+        RayOrigin:
+          Variable: [0.0, 0.0, 0.0]
+        ShowPrevPos:
+          Variable: false
+        Targets:
+          ItemIndex: 0
+          ItemList: "1 : 2 : 3 : 4"
+        Type:
+          ItemIndex: 0
+          ItemList: "3D : Post Effect : Hair : Gaussian Splatting"
+        WorldNormal:
+          Variable: [0.0, 1.0, 0.0]
+        WorldPosition:
+          Variable: [0.0, 0.0, 0.0]
+        WorldTangent:
+          Variable: [0.0, 0.0, 1.0]
+        WriteDepth:
+          Variable: false
+      PositionX: 220
+      PositionY: 90
+      TemplateID: nodes_main_graph
+      Title1: Shader
+      Title2: 3D
+  IsSubGraph0: true
+  IsSubGraph1: true
+  IsSubGraph2: true
+  IsSubGraph3: true
+  IsSubGraph4: true
+  IsSubGraph5: true
+  IsSubGraph6: true
+  IsSubGraph7: true
+  IsSubGraph8: true
+  IsSubGraph9: true
+  IsSubGraph10: true
+  IsSubGraph11: true
+  IsSubGraph12: true
+  IsSubGraph13: true
+  IsSubGraph14: true
+  IsSubGraph15: true
+  LevelID: 0
+  NodeType: 3
+  PositionX: 0
+  PositionY: 0
+  TemplateID: nodes_main_subgraph
+  Title1: ""
+SystemID: dev.snap.shaders

@@ -15,7 +15,7 @@ data:
       source: PreviewResources.bundle/Video/Idle/Idle.mp4
       upscale: 1280
     cameraView: Front
-  isMuted: false
+  isMuted: true
   locale: en
   deviceName: iPhone 14 Pro
   devicePose:

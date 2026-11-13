@@ -1,0 +1,108 @@
+- !<AssetImportMetadata/7d27fa85-c51e-42bf-9161-f1313763db1b>
+  ImportedAssetIds:
+    JavaScriptAsset: !<reference> 8368d98c-7493-4fd3-aef0-622bc03a3650
+  ImporterName: JavaScriptAssetImporter
+  PrimaryAsset: !<reference> 8368d98c-7493-4fd3-aef0-622bc03a3650
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    JavaScriptAsset: !<own> 187edf42-db78-4016-9513-ceb317bc62c2
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<ScriptAssetData/187edf42-db78-4016-9513-ceb317bc62c2>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  ComponentUid: 557444c3-724e-4e65-8bef-7bfe3be4ad1f
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    barWidth: false
+    biteToSilk: false
+    cardStagger: false
+    debugCompareHeadband: false
+    debugFakeMouth: false
+    debugLog: false
+    debugSkipToSilk: false
+    haptics: false
+    headBinding: false
+    headDepthCam: false
+    headDepthMat: false
+    headband3D: false
+    headbandContactMat: false
+    headbandGlow: false
+    headbandOldMat: false
+    headbandPoint: false
+    headbandShadow: false
+    headbandWidth: false
+    mouthPoint: false
+    music: false
+    musicCrossfade: false
+    notifSounds: false
+    officeLoop: false
+    orthoCam: false
+    perspCam: false
+    pourDuration: false
+    restartDelay: false
+    root: false
+    silkToHeadband: false
+    timeForMeHold: false
+    vibrateEvery: false
+    vibrateStrength: false
+    whoosh: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - root: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      orthoCam: !<reference.Camera> 00000000-0000-0000-0000-000000000000
+      perspCam: !<reference.Camera> 00000000-0000-0000-0000-000000000000
+      headBinding: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      mouthPoint: !<Vec3> {x: 0.000000, y: 2.500000, z: 9.500000}
+      barWidth: !<float> 22.000000
+      headbandPoint: !<Vec3> {x: 0.000000, y: 16.000000, z: 2.000000}
+      headband3D: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      headbandShadow: 0.450000
+      headbandContactMat: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      headDepthMat: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      headDepthCam: !<reference.Camera> 00000000-0000-0000-0000-000000000000
+      headbandGlow: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      headbandWidth: !<float> 26.000000
+      cardStagger: 0.300000
+      vibrateEvery: !<float> 2.000000
+      vibrateStrength: !<float> 1.000000
+      biteToSilk: 1.400000
+      pourDuration: 3.500000
+      silkToHeadband: 1.800000
+      timeForMeHold: 2.600000
+      restartDelay: !<float> 2.000000
+      officeLoop: !<reference.AudioComponent> 00000000-0000-0000-0000-000000000000
+      notifSounds: !<reference.AudioComponent[]>
+        []
+      whoosh: !<reference.AudioComponent> 00000000-0000-0000-0000-000000000000
+      music: !<reference.AudioComponent> 00000000-0000-0000-0000-000000000000
+      musicCrossfade: !<float> 4.000000
+      haptics: true
+      debugFakeMouth: false
+      debugSkipToSilk: false
+      debugCompareHeadband: false
+      headbandOldMat: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      debugLog: false
+  ScriptTypes:
+    -
+      {}

@@ -1,39 +1,147 @@
 CollapsedEntities:
   type: stringset
   value:
-    size: 33
+    size: 141
     values:
       - ""
-      - Envmaps
-      - Envmaps/Echopark_DEFAULT.hdr
-      - Envmaps/Echopark_DEFAULT.hdr/Diffuse
-      - Envmaps/Echopark_DEFAULT.hdr/Specular
-      - Hints
-      - Hints/Hint_Tap_No_Dot.lensanim
+      - Batwanes Beek-loop.mp3
+      - Galaxy/Backup
+      - Galaxy/Backup/Face Occluder Backup.prefab
+      - Galaxy/Backup/GalaxyController_backup.txt
+      - Galaxy/Backup/Headband Backup.prefab
+      - Galaxy/Backup/README.txt
+      - Galaxy/HeadOccluderStockPlus.obj/HeadOccluderStockPlus
+      - Galaxy/HeadOccluderStockPlus.obj/Meshes/Mesh 1
+      - Galaxy/Materials
+      - Galaxy/Materials/mat_bar_bitten_v2.mat
+      - Galaxy/Materials/mat_bar_full_v2.mat
+      - Galaxy/Materials/mat_card_calendar_tasleem_v2.mat
+      - Galaxy/Materials/mat_card_calendar_tasleem_v3.mat
+      - Galaxy/Materials/mat_card_calendar_tasleem_v4.mat
+      - Galaxy/Materials/mat_card_calendar_tasleem_v5.mat
+      - Galaxy/Materials/mat_card_call_rud_v2.mat
+      - Galaxy/Materials/mat_card_call_rud_v3.mat
+      - Galaxy/Materials/mat_card_call_rud_v4.mat
+      - Galaxy/Materials/mat_card_message_nehtajek_v2.mat
+      - Galaxy/Materials/mat_card_message_nehtajek_v3.mat
+      - Galaxy/Materials/mat_card_message_nehtajek_v4.mat
+      - Galaxy/Materials/mat_card_message_nehtajek_v5.mat
+      - Galaxy/Materials/mat_card_message_wenak_v2.mat
+      - Galaxy/Materials/mat_card_message_wenak_v3.mat
+      - Galaxy/Materials/mat_card_message_wenak_v4.mat
+      - Galaxy/Materials/mat_card_message_wenak_v5.mat
+      - Galaxy/Materials/mat_card_people_dqiqa2_v2.mat
+      - Galaxy/Materials/mat_card_people_dqiqa2_v3.mat
+      - Galaxy/Materials/mat_card_people_dqiqa2_v4.mat
+      - Galaxy/Materials/mat_card_people_dqiqa2_v5.mat
+      - Galaxy/Materials/mat_card_people_dqiqa_v2.mat
+      - Galaxy/Materials/mat_card_people_dqiqa_v3.mat
+      - Galaxy/Materials/mat_card_people_dqiqa_v4.mat
+      - Galaxy/Materials/mat_card_people_dqiqa_v5.mat
+      - Galaxy/Materials/mat_card_reminder_latansa_v2.mat
+      - Galaxy/Materials/mat_card_reminder_latansa_v3.mat
+      - Galaxy/Materials/mat_card_reminder_meeting_v2.mat
+      - Galaxy/Materials/mat_card_reminder_meeting_v3.mat
+      - Galaxy/Materials/mat_card_voice_tadeel_v2.mat
+      - Galaxy/Materials/mat_card_voice_tadeel_v3.mat
+      - Galaxy/Materials/mat_gradient_over.mat
+      - Galaxy/Materials/mat_head_depth.mat
+      - Galaxy/Materials/mat_headband_contact.mat
+      - Galaxy/Materials/mat_headband_float_v2.mat
+      - Galaxy/Materials/mat_headband_glow.mat
+      - Galaxy/Materials/mat_headband_on_v2.mat
+      - Galaxy/Materials/mat_headband_unlit.mat
+      - Galaxy/Materials/mat_headband_unlit_1k.mat
+      - Galaxy/Materials/mat_logo_v2.mat
+      - Galaxy/Materials/mat_office_bg.mat
+      - Galaxy/Materials/mat_pack_v2.mat
+      - Galaxy/Materials/mat_person.mat
+      - Galaxy/Materials/mat_person_clean.mat
+      - Galaxy/Materials/mat_person_shadow.mat
+      - Galaxy/Materials/mat_prompt_headband_v2.mat
+      - Galaxy/Materials/mat_prompt_headband_v3.mat
+      - Galaxy/Materials/mat_prompt_open_mouth_v2.mat
+      - Galaxy/Materials/mat_prompt_take_bite_v2.mat
+      - Galaxy/Materials/mat_prompt_time_for_me_v2.mat
+      - Galaxy/Materials/mat_silk_band.mat
+      - Galaxy/Materials/mat_silk_band_anim.mat
+      - Galaxy/Materials/mat_silk_band_wipe.mat
+      - Galaxy/Materials/mat_silk_bg_clean.mat
+      - Galaxy/Materials/mat_silk_bg_design.mat
+      - Galaxy/Materials/mat_silk_bg_original.mat
+      - Galaxy/Materials/mat_silk_bg_soft.mat
+      - Galaxy/Materials/mat_silk_top_v2.mat
+      - Galaxy/Materials/mat_silk_top_wipe.mat
+      - Galaxy/Materials/mat_sparkle_icon_a_v2.mat
+      - Galaxy/Materials/mat_sparkle_icon_b_v2.mat
+      - Galaxy/Materials/mat_tagline_3ishi_glow_v2.mat
+      - Galaxy/Materials/mat_tagline_3ishi_v2.mat
+      - Galaxy/Materials/mat_tagline_matamtha_glow_v2.mat
+      - Galaxy/Materials/mat_tagline_matamtha_v2.mat
+      - Galaxy/Materials/mat_tap_hand_v2.mat
+      - Galaxy/Scripts
+      - Galaxy/Scripts/GalaxyController.js
+      - Galaxy/Shaders
+      - Galaxy/Shaders/GalaxyCard.graphShader
+      - Galaxy/Shaders/GalaxyGradientOver.graphShader
+      - Galaxy/Shaders/GalaxyHeadDepth.graphShader
+      - Galaxy/Shaders/GalaxyHeadband.graphShader
+      - Galaxy/Shaders/GalaxyHeadbandContact.graphShader
+      - Galaxy/Shaders/GalaxyPerson.graphShader
+      - Galaxy/Shaders/GalaxyPersonShadow.graphShader
+      - Galaxy/Shaders/GalaxySilkBand.graphShader
+      - Galaxy/Shaders/GalaxySilkPhoto3.graphShader
+      - Galaxy/Shaders/GalaxyWipe.graphShader
+      - Galaxy/Textures/Head Depth Target.renderTarget
+      - Galaxy/Textures/Headband Shadow Target.renderTarget
+      - Galaxy/Textures/Person Mask.segmentationTexture
+      - Galaxy/Textures/headband_color_1k.png
+      - Galaxy/Textures/logo_v2.png~
+      - Head.mesh
       - Hints/Hint_Tap_No_Dot.lensanim/Hint_Tap_No_Dot
-      - Hints/Hint_Tap_No_Dot.lensanim/LPD_87_Hint_TAP_out_v01.png
       - Hints/hint_tap_animation.mat
+      - Materials
       - Materials/3d_hints_render.mat
       - Materials/logo.mat
+      - Materials/restart_button.mat
+      - Occluder.mat
       - Passes
+      - Passes/flat.graphShader
       - Render Targets
       - Render Targets/Device Camera Texture.deviceCameraTexture
       - Render Targets/Live Only 2D Render Target.renderTarget
       - Render Targets/Live Only 3D Render Target.renderTarget
       - Render Targets/Main Render Target.renderTarget
       - Render Targets/Retouch Render Target.renderTarget
+      - SO_GalaxyHeadband_1.lspkg/HeadBand.prefab
+      - SO_GalaxyHeadband_1.lspkg/SO_headband_galaxy/.hidden
+      - SO_GalaxyHeadband_1.lspkg/SO_headband_galaxy/.hidden/headband.graphShader
+      - SO_GalaxyHeadband_1.lspkg/SO_headband_galaxy/Materials/headband.mat
+      - SO_GalaxyHeadband_1.lspkg/SO_headband_galaxy/Meshes/tripo_mesh_e0fd4431-0982-463a-a71f-b5a1f3b7ea78.mesh
       - Scene.scene
+      - Scripts
+      - Scripts/Scene Controllers
       - Scripts/Scene Controllers/RestartController.js
       - Scripts/Scene Controllers/SelfieWorldController.js
       - Scripts/TweenManager
       - Scripts/TweenManager/CustomTweenManager.js
       - Scripts/TweenManager/Tween.js
       - Scripts/TweenManager/TweenManager.js
+      - Scripts/Util
       - Scripts/Util/AudioManager.js
       - Scripts/Util/HintsManager.js
+      - Scripts/Util/UIElementAnimator.js
       - Scripts/Util/Versioning Manager.js
-      - Textures
       - Textures/Device Camera Texture.deviceCameraTexture
-      - Textures/UI
-      - Textures/UI/ui-reset-button.png
+      - occluder.graphShader
+      - put on headband hint.png
+      - sfx
+      - sfx/galacy chocolate appears
+      - sfx/galacy chocolate appears/whoosh_chocolate_appear.mp3
+      - sfx/notifications
+      - sfx/notifications/notif_01_marimba_pop.mp3
+      - sfx/notifications/notif_02_bubble_bell.mp3
+      - sfx/notifications/notif_03_glass_ping.mp3
+      - sfx/office sound loop
+      - sfx/office sound loop/office_ambience_loop_24s.mp3
   options: 4

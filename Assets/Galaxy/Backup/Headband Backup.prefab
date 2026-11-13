@@ -1,0 +1,91 @@
+- !<ObjectPrefab/2c28e155-abbc-45a9-a751-79b3f7e22a25>
+  PackagePath: ""
+  objects:
+    - !<own> f280c7bf-d90a-4ac1-aeb1-f3cd74648186
+  LazyLoading: false
+  RetainAssets: true
+  PreviewEnvironment: !<reference> 00000000-0000-0000-0000-000000000000
+- !<SceneObject/1201010a-cc1c-47d6-9c7b-9c9ce77fcdf5>
+  PrefabRemaps:
+    []
+  Name: Headband Mesh
+  Enabled: true
+  Layers: 33
+  LocalTransform: !<TransformEntity>
+    Position: {x: -0.000000, y: -0.001223, z: -0.008532}
+    Rotation: {x: -7.258600, y: 0.000000, z: 180.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 48ba3f42-4392-4b93-aaf1-1aa8aa9872ba
+- !<RenderMeshVisual/48ba3f42-4392-4b93-aaf1-1aa8aa9872ba>
+  PrefabRemaps:
+    []
+  Name: Render Mesh Visual
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 4a856be1-a0bb-40d7-8589-63c61e99b00e
+  Mesh: !<reference> a589bca1-6d85-4021-ab16-2d34f9fc40b5
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/c5df81e2-7fe2-4995-88d2-e75c50cb0ca9>
+  PrefabRemaps:
+    []
+  Name: Headband Model
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 100.000000, y: 100.000000, z: 100.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 1201010a-cc1c-47d6-9c7b-9c9ce77fcdf5
+  Components:
+    []
+- !<SceneObject/dd70897b-b03e-41a2-bf44-d1efafd3bd31>
+  PrefabRemaps:
+    []
+  Name: Headband 3D
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: -1.443748, z: 4.675260}
+    Rotation: {x: -33.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> c5df81e2-7fe2-4995-88d2-e75c50cb0ca9
+  Components:
+    []
+- !<SceneObject/f280c7bf-d90a-4ac1-aeb1-f3cd74648186>
+  PrefabRemaps:
+    - 1201010a-cc1c-47d6-9c7b-9c9ce77fcdf5: 1201010a-cc1c-47d6-6384-63631880320a
+    - 48ba3f42-4392-4b93-aaf1-1aa8aa9872ba: 48ba3f42-4392-4b93-550e-e55755678d45
+    - c5df81e2-7fe2-4995-88d2-e75c50cb0ca9: c5df81e2-7fe2-4995-772d-18a3af34f356
+    - dd70897b-b03e-41a2-bf44-d1efafd3bd31: dd70897b-b03e-41a2-40bb-2e10502c42ce
+    - f280c7bf-d90a-4ac1-aeb1-f3cd74648186: f280c7bf-d90a-4ac1-514e-0c328b9b7e79
+  Name: Headband Backup
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -0.299621, y: -0.798260, z: -0.475676}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> dd70897b-b03e-41a2-bf44-d1efafd3bd31
+  Components:
+    []
