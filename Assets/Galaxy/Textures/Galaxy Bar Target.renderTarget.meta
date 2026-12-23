@@ -1,0 +1,16 @@
+- !<AssetImportMetadata/6ec307e8-ba2d-4d99-bad7-5f765fea8609>
+  ImportedAssetIds:
+    RenderTarget: !<reference> 641ecf50-d826-4186-b1ed-b140e7a0faa8
+  ImporterName: RenderTargetImporter
+  PrimaryAsset: !<reference> 641ecf50-d826-4186-b1ed-b140e7a0faa8
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    {}
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000

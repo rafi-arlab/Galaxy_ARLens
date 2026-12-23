@@ -1,0 +1,100 @@
+# New notification cards (client batch 2): paint the icon out of each card and build the GalaxyCard parts texture.
+import numpy as np, cv2, json, os
+from PIL import Image
+SRC = r"C:/Users/rafi_/AppData/Local/Temp/claude/c--Users-rafi--Desktop-Galaxy-ARLens/c42d05aa-50f6-4201-a3c0-d1cf49ab1f2f/scratchpad/fb/Galaxy AR Lens- Batch 2-Assets/Message Text Assets-Based on Client Feedback/"
+CARDS = [  # file, name, mode
+    ("Frame 1.png", "card2_latansa", 0),   # bell: swing
+    ("Frame 2.png", "card2_yalla", 5),     # chat: bubble pops, dots type
+    ("Frame 3.png", "card2_wenik", 7),     # person: jump, head bob
+    ("Frame 4.png", "card2_raddi", 2),     # voice bars bounce
+]
+out = {}
+for fn, name, mode in CARDS:
+    im = np.array(Image.open(SRC + fn).convert("RGBA")).astype(np.float32)
+    H, W = im.shape[:2]
+    rgb = im[..., :3]; L = rgb.mean(2)
+    # background estimate: big median (icon strokes are thin) of the card
+    u8 = np.clip(rgb, 0, 255).astype(np.uint8)
+    bg = np.stack([cv2.medianBlur(u8[..., c], 45) for c in range(3)], 2).astype(np.float32)
+    diff = np.abs(L - bg.mean(2))
+    oy, ox = np.where(im[..., 3] > 200)
+    kx0, kx1, ky0, ky1 = ox.min(), ox.max(), oy.min(), oy.max()   # the card body
+    box = np.zeros((H, W), bool)
+    box[ky0 + 16:ky1 - 16, kx0 + 16:int(kx0 + 0.32 * (kx1 - kx0))] = True
+    a = np.clip((diff - 14) / 30.0, 0, 1) * box
+    # keep only real strokes (drop speckle)
+    n, lab, st, _ = cv2.connectedComponentsWithStats((a > 0.5).astype(np.uint8), 8)
+    keep = np.zeros(n, bool)
+    for i in range(1, n):
+        if st[i, cv2.CC_STAT_AREA] >= 12: keep[i] = True
+    strong = keep[lab]
+    soft = cv2.dilate(strong.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+    a = a * soft
+    ys, xs = np.where(a > 0.05)
+    x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+    bw, bh = x1 - x0, y1 - y0
+    pad = int(0.32 * max(bw, bh))
+    cx0, cx1 = max(0, x0 - pad), min(W, x1 + pad)
+    cy0, cy1 = max(0, y0 - int(pad * 1.25)), min(H, y1 + pad)
+    # painted-out card
+    # paint-out mask: anything a little off the background near the icon (its soft edge / emboss too), grown
+    near = np.zeros((H, W), bool); near[max(0, y0 - 10):y1 + 10, max(0, x0 - 10):x1 + 10] = True
+    m = (cv2.dilate(((diff > 5) & near | (a > 0.02)).astype(np.uint8), np.ones((11, 11), np.uint8)) > 0).astype(np.uint8)
+    painted = cv2.inpaint(u8, m, 12, cv2.INPAINT_TELEA)
+    # keep the card's fine grain: blend the inpaint toward the median background, which carries the gradient
+    mm = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 3)[..., None]
+    painted = (painted.astype(np.float32) * (1 - mm) + bg * mm).astype(np.uint8)
+    base = np.dstack([painted, im[..., 3].astype(np.uint8)])
+    Image.fromarray(base).save(name + "_base.png")
+    # parts
+    ca = a[cy0:cy1, cx0:cx1]; CH, CW = ca.shape
+    n, lab, st, cen = cv2.connectedComponentsWithStats((ca > 0.5).astype(np.uint8), 8)
+    comps = [i for i in range(1, n) if st[i, cv2.CC_STAT_AREA] >= 12]
+    comps.sort(key=lambda i: -st[i, cv2.CC_STAT_AREA])
+    if mode == 2:
+        order = sorted(comps, key=lambda i: cen[i][0])
+    elif mode == 5:   # biggest = bubble, then dots left to right
+        order = [comps[0]] + sorted(comps[1:], key=lambda i: cen[i][0])
+    elif mode == 7:   # body first, head (the higher one) second
+        top2 = comps[:2]
+        head = min(top2, key=lambda i: cen[i][1]); body = [i for i in top2 if i != head][0]
+        order = [body, head] + comps[2:]
+    else:
+        order = comps
+    order = order[:8]
+    idxmap = np.full(n, -1); 
+    for k, i in enumerate(order): idxmap[i] = k
+    plab = np.where(lab > 0, idxmap[lab], -1)
+    # nearest part for every pixel
+    seed = (plab >= 0).astype(np.uint8)
+    _, near = cv2.distanceTransformWithLabels(1 - seed, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
+    sy, sx = np.where(seed > 0)
+    lut = np.zeros(near.max() + 1, int); lut[near[sy, sx]] = plab[sy, sx]
+    pidx = lut[near]
+    centers = {}
+    for k, i in enumerate(order):
+        centers[k] = (cen[i][0] / CW, 1 - cen[i][1] / CH)
+    P = np.zeros((CH, CW, 4), np.float32)
+    P[..., 0] = (pidx + 0.5) / 8
+    P[..., 1] = np.vectorize(lambda k: centers[k][0])(pidx)
+    P[..., 2] = np.vectorize(lambda k: centers[k][1])(pidx)
+    P[..., 3] = ca
+    if mode >= 5:   # centre table in the top 6% band (must be empty of icon)
+        band = max(2, int(np.ceil(0.06 * CH)))
+        assert ca[:band].max() < 0.05, (name, "icon reaches the table band")
+        for k in range(8):
+            xa, xb = int(k / 8 * CW), int((k + 1) / 8 * CW)
+            c = centers.get(k, (0.5, 0.5))
+            P[:band, xa:xb] = [(k + 0.5) / 8, c[0], c[1], 0]
+    Image.fromarray((np.clip(P, 0, 1) * 255 + 0.5).astype(np.uint8)).save(name + "_parts.png")
+    strongpx = a > 0.9
+    col = (rgb[strongpx].mean(0) / 255).round(3).tolist()
+    ix0, ix1 = (x0 - cx0) / CW, (x1 - cx0) / CW
+    itop, ibot = 1 - (y0 - cy0) / CH, 1 - (y1 - cy0) / CH
+    if mode == 0: piv = [(ix0 + ix1) / 2, itop, 0, 0]
+    elif mode == 7: piv = [(ix0 + ix1) / 2, ibot, 0, 0]
+    else: piv = [(ix0 + ix1) / 2, (itop + ibot) / 2, 0, 0]
+    out[name] = dict(size=[W, H], mode=mode, iconRect=[cx0 / W, 1 - cy1 / H, cx1 / W, 1 - cy0 / H], iconAspect=CW / CH,
+                     iconColor=col, iconPivot=piv, parts=len(order), crop=[int(cx0), int(cy0), int(CW), int(CH)])
+    print(name, out[name])
+json.dump(out, open("cards.json", "w"), indent=1)

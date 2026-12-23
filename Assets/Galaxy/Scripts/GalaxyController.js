@@ -11,6 +11,8 @@
 //@ui {"widget":"label", "label":"FACE PLACEMENT (head-space cm)"}
 //@input vec3 mouthPoint = {0, 2.5, 9.5}
 //@input float barWidth = 13.4
+//@input vec3 chunkEatPoint = {0, 2.4, 9.8} {"hint":"Head-space cm of the mouth: the snapped-off chunk rises to here, stops, and shrinks away when bitten"}
+//@input SceneObject bar3D {"hint":"3D Galaxy bar (Galaxy_Bar_Animated_Optimized) under the head binding: plays its clip (with the break built in) when the mouth opens; its chunk disappears when the mouth closes (the bite) or when the clip ends. Place it in the Scene panel"}
 //@input vec3 headbandPoint = {0, 16, 2}
 //@input SceneObject headband3D {"hint":"3D headband under the head binding: floats over the chest to be tapped, then moves up onto the head. Its position / rotation / scale in the Scene panel IS where it sits on the head"}
 //@input float headbandShadow = 0.7 {"hint":"How dark the thin contact shadow the 3D headband casts on the user is (0 = off)"}
@@ -28,13 +30,20 @@
 //@input float pourDuration = 3.5 {"hint":"Seconds the chocolate takes to pour over the office"}
 //@input float silkToHeadband = 0.6 {"hint":"Extra seconds after those notifications have left before the headband prompt"}
 //@input float timeForMeHold = 2.6
+//@input int timeForMeOption = 0 {"widget":"combobox","values":[{"label":"انغمسي في لحظتك","value":0},{"label":"عيشي جوّك","value":1},{"label":"لحظتك، على كيفك","value":2}],"hint":"Which line shows after the headband is on (the client's three options)"}
+//@input Asset.Texture[] timeForMeTextures {"hint":"The three option images, in the same order as the list above"}
 //@input float restartDelay = 0.6
+//@ui {"widget":"separator"}
+//@ui {"widget":"label", "label":"MOUTH (JawOpen, 0 = closed, 1 = wide open)"}
+//@input Asset.RenderMesh mouthFaceMesh {"hint":"Face Mesh asset whose JawOpen weight measures the mouth (drawn by 'Mouth Tracking Face' on a layer no camera renders). Empty = Lens Studio's built-in open/close events (they fire at roughly 0.25)"}
+//@input float mouthOpenAt = 0.4 {"widget":"slider","min":0.1,"max":1.0,"step":0.05,"hint":"How far the jaw must open to count as 'mouth open'"}
+//@input float mouthCloseAt = 0.25 {"widget":"slider","min":0.0,"max":0.9,"step":0.05,"hint":"The mouth counts as closed again (the bite) once the jaw drops below this"}
 //@ui {"widget":"separator"}
 //@ui {"widget":"label", "label":"SOUND"}
 //@input Component.AudioComponent officeLoop {"hint":"Office ambience: loops from the start, fades out when the chocolate pours"}
 //@input Component.AudioComponent[] notifSounds {"hint":"Notification pings, used in turn as cards land and wiggle"}
 //@input Component.AudioComponent whoosh {"hint":"Plays when the Galaxy bar pops in"}
-//@input Component.AudioComponent music {"hint":"Batwanes Beek: starts as the chocolate pours, loops to the end"}
+//@input Component.AudioComponent music {"hint":"Galaxy Bride music stem: starts as the headband goes on, loops to the end"}
 //@input float musicCrossfade = 4.0 {"hint":"Seconds the office sound takes to fade out while the song fades in"}
 //@input bool haptics = true {"hint":"Vibrate the phone with the notifications (iPhone only)"}
 //@ui {"widget":"separator"}
@@ -48,27 +57,24 @@
 // r: [x, y, w, h] in the 430x932 frame. h: L/C/R = which screen edge the element keeps its distance to.
 // m: COVER = scale with the screen like a full-bleed layer (v: T/B/C = edge it hugs).
 var SPEC = {
-    // cards (frame a2; boxes are the Figma export bounds incl. card shadow)
-    card_people_dqiqa: { r: [0, 105.39, 211.3, 99.01], h: "L" },
-    card_message_wenak: { r: [15.92, 190.08, 178.98, 56.15], h: "L" },
-    card_calendar_tasleem: { r: [0, 294.36, 231.37, 108.6], h: "L" },
-    card_reminder_latansa: { r: [0, 370.55, 227.38, 118.08], h: "L" },
-    card_voice_tadeel: { r: [5.39, 478.83, 204.82, 70.89], h: "L" },
-    card_call_rud: { r: [180.39, 533.17, 250.15, 116.31], h: "R" },
-    card_message_nehtajek: { r: [189.34, 623.66, 241, 106.68], h: "R" },
-    card_reminder_meeting: { r: [240.07, 225.04, 188.01, 58.61], h: "R" },
-    card_people_dqiqa2: { r: [3.85, 722.96, 191.54, 67.13], h: "L" },
-    // a 10th card (not in Figma) filling the empty top-right, behind the person
-    card_x_wenak_r: { r: [272, 104, 152, 47.7], h: "R" },
+    // five notifications (client batch 2): the top three sit BEHIND the user (back layer), the bottom two in front.
+    // New cards (card2_*) are 738x279 images (card body ~82% of the width); a bit bigger than before for legibility.
+    card_people_dqiqa: { r: [0, 112, 243, 114], h: "L" },
+    card2_yalla: { r: [175, 200, 255, 96.4], h: "R" },
+    card2_latansa: { r: [0, 290, 255, 96.4], h: "L" },
+    // the bottom two: one each side - wenik on the right, raddi bottom-left BELOW the 3D bar (which floats in at the
+    // left of the chest) and above Snapchat's button
+    card2_wenik: { r: [190, 440, 255, 96.4], h: "R" },
+    card2_raddi: { r: [0, 652, 255, 96.4], h: "L" },
 
     logo: { r: [135.47, 51.51, 160.05, 60.99], h: "C" },
-    prompt_open_mouth: { r: [142.94, 491.82, 147, 53], h: "C" },
+    prompt_open_mouth: { r: [236.5, 555, 147, 53], h: "C" },   // right of the 3D bar, under wenik
     // Figma has it left of the mouth (59, 455); mirrored to the right so the bar never covers it
     prompt_take_bite: { r: [246.2, 455, 124.38, 44], h: "C" },
     prompt_headband: { r: [44.0, 463.13, 362.77, 92.71], h: "C" },   // "حطّي الجالكسي مود باند" (put on headband hint.png), same letter size and centre as the old prompt
     headband_float: { r: [103.76, 520.8, 245.06, 161.43], h: "C" },
     tap_hand: { r: [259.85, 633.77, 52.38, 49.23], h: "C" },
-    prompt_time_for_me: { r: [200.69, 573.98, 205, 67], h: "C" },
+    prompt_time_for_me: { r: [30, 560, 370, 94.6], h: "C" },   // the option images are 1080x276 (text centred in them); centred, ~1.5x the first size
 
     // Figma y 640.85, lowered by 10% of the screen (93.2 of 932) per the client
     silk_bottom: { r: [0, 734.05, 430, 291.15], m: "COVER", v: "B" },
@@ -77,11 +83,13 @@ var SPEC = {
     top_gradient_over: { r: [0, 0, 430, 238], m: "COVER", v: "T" },   // same gradient over the user + headband (GalaxyGradientOver, masked)
 
     // Figma [5.38, 500.97, 229.16, 135.53]; 15% bigger and 45 further right per the client (taglines 20 left)
-    pack: { r: [33.19, 490.81, 263.53, 155.86], h: "L" },
-    tagline_3ishi: { r: [228.68, 533.08, 149.23, 84.09], h: "R" },
-    tagline_3ishi_glow: { r: [237.03, 535.77, 134.15, 69.06], h: "R" },
-    tagline_matamtha: { r: [160.97, 585.85, 225.38, 114.01], h: "R" },
-    tagline_matamtha_glow: { r: [160.97, 585.85, 225.38, 114.01], h: "R" }
+    // moved 80 down (client: the lock-up covered part of the face); the pack also 25 right. The tagline stays
+    // 10 in from its old spot so its first word isn't cut by the screen edge.
+    pack: { r: [58.19, 570.81, 263.53, 155.86], h: "L" },
+    tagline_3ishi: { r: [218.68, 613.08, 149.23, 84.09], h: "R" },
+    tagline_3ishi_glow: { r: [227.03, 615.77, 134.15, 69.06], h: "R" },
+    tagline_matamtha: { r: [150.97, 665.85, 225.38, 114.01], h: "R" },
+    tagline_matamtha_glow: { r: [150.97, 665.85, 225.38, 114.01], h: "R" }
 };
 // Face-following elements: bite point / anchor inside the image, 0..1 from top-left, and extra rotation (deg).
 // float: Figma rect where the element waits before it flies to the face (followMix 0 = float, 1 = on the face).
@@ -101,8 +109,7 @@ var SHADER = {
     silk_bottom: {}
 };
 // arrival order; the cards stay put (only their icons move) until the silk sends them all out
-var CARD_ORDER = ["card_people_dqiqa", "card_reminder_meeting", "card_message_wenak", "card_x_wenak_r", "card_calendar_tasleem",
-    "card_reminder_latansa", "card_call_rud", "card_voice_tadeel", "card_message_nehtajek", "card_people_dqiqa2"];
+var CARD_ORDER = ["card_people_dqiqa", "card2_yalla", "card2_latansa", "card2_wenik", "card2_raddi"];
 
 // ---------- tiny tween scheduler (owned here so reset can kill everything) ----------
 var now = 0;
@@ -110,6 +117,8 @@ var tweens = [];
 var Ease = {
     linear: function(t) { return t; },
     outCubic: function(t) { return 1 - Math.pow(1 - t, 3); },
+    inQuad: function(t) { return t * t; },
+    outQuad: function(t) { return 1 - (1 - t) * (1 - t); },
     inCubic: function(t) { return t * t * t; },
     inOutSine: function(t) { return -(Math.cos(Math.PI * t) - 1) / 2; },
     outBack: function(t) { var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); }
@@ -314,6 +323,22 @@ function applyElement(e) {
 var state = "idle";
 var barShownAt = 0;
 var mouthOpen = false;
+// The mouth, measured: face tracking's JawOpen weight (0..1). It counts as open from mouthOpenAt and as closed
+// again below mouthCloseAt (the gap keeps a jaw hovering near one value from flickering open/closed).
+var jaw = 0, jawLive = false;
+function initMouth() {
+    var ctrl = script.mouthFaceMesh ? script.mouthFaceMesh.control : null;
+    if (!ctrl || !ctrl.onExpressionWeightsUpdate) return;
+    ctrl.onExpressionWeightsUpdate.add(function(w) {
+        for (var i = 0; i < w.names.length; i++) if (w.names[i] === "JawOpen") { jaw = w.values[i]; jawLive = true; break; }
+    });
+}
+function updateMouth() {
+    if (!jawLive || isFakeMouth()) return;
+    if (!faceVisible) jaw = 0;
+    if (!mouthOpen && jaw >= script.mouthOpenAt) onMouthOpened();
+    else if (mouthOpen && jaw <= script.mouthCloseAt) onMouthClosed();
+}
 
 function setAll(name, props) { var e = E[name]; if (!e) return; for (var k in props) e[k] = props[k]; }
 function fade(name, to, dur, delay, ease, done) {
@@ -385,7 +410,7 @@ function notify() {
 }
 
 // While the notifications are up, each one buzzes like a phone every so often (random, so they never sync).
-// Cards wiggle in groups of 4-5 different cards, each starting a moment after the previous one so they
+// Cards wiggle in groups of 2-3 different cards, each starting a moment after the previous one so they
 // overlap without moving in sync.
 var nextWiggle = 0;
 function vibrateCards() {
@@ -396,7 +421,7 @@ function vibrateCards() {
         var e = E[CARD_ORDER[i]];
         if (e && e.a > 0.9 && e.vibT < 0) ready.push(e);
     }
-    var count = Math.min(ready.length, 4 + (Math.random() < 0.5 ? 1 : 0));
+    var count = Math.min(ready.length, 2 + (Math.random() < 0.5 ? 1 : 0));   // 2-3 of the five cards
     if (count < 1) return;
     var start = now;
     for (var j = 0; j < count; j++) {
@@ -412,6 +437,7 @@ function vibrateCards() {
 
 function startStory() {
     resetVisuals();
+    resetBar3D();
     state = "cards";
     log("cards");
     // sound: the office hums from the first frame; the song only starts with the chocolate
@@ -425,42 +451,48 @@ function startStory() {
         if (i % 2 === 0) wait(0.3 + i * script.cardStagger + 0.12, notify);
     }
     nextWiggle = now + 0.3 + CARD_ORDER.length * script.cardStagger + 0.5;
-    // 3: the open-mouth prompt over the pile
-    wait(0.3 + CARD_ORDER.length * script.cardStagger + 0.45, showOpenPrompt);
+    // 3: the 3D bar floats in below the mouth, then the open-mouth prompt
+    wait(0.3 + CARD_ORDER.length * script.cardStagger + 0.45, barFloatIn);
 }
 
+// The bar floats in (the first second of the bar clip) and holds there below the mouth until it opens.
+function barFloatIn() {
+    state = "barIn";
+    log("bar in");
+    play(script.whoosh, 1);
+    startBar3D();
+    wait(BAR_SETTLED, function() {
+        if (state !== "barIn") return;
+        if (bar3d && bar3d.player) bar3d.player.pauseClip(BAR_CLIP);
+        showOpenPrompt();
+    });
+}
+
+// The mouth is ignored until "إفتح فمك" has fully slid in; if it is already open by then, that counts as the open.
+var PROMPT_SHOWN = 0.5;
 function showOpenPrompt() {
-    state = "waitOpen";
-    log("waitOpen");
-    slideIn("prompt_open_mouth", 0, -0.03, 0.5, 0, 0.7);
+    state = "promptIn";
+    log("promptIn");
+    slideIn("prompt_open_mouth", 0, -0.03, PROMPT_SHOWN, 0, 0.7);
     wait(0.6, function() { setAll("prompt_open_mouth", { pulse: 0.035 }); });
-    if (mouthOpen) wait(0.7, onMouthOpened);
-    if (isFakeMouth()) wait(2.0, onMouthOpened);
+    wait(PROMPT_SHOWN, function() {
+        if (state !== "promptIn") return;
+        state = "waitOpen";
+        log("waitOpen");
+        if (mouthOpen) onMouthOpened();
+        else if (isFakeMouth()) wait(1.5, onMouthOpened);
+    });
 }
 
 function onMouthOpened() {
     mouthOpen = true;
     if (state !== "waitOpen") return;
-    state = "toMouth";
-    log("bar to mouth");
-    // 4: the bar pops in (scales up from nothing in front of the chest) and heads straight for the open mouth:
-    // it starts flying while it is still popping, so there is no pause in between
-    play(script.whoosh, 1);
-    var b = E.bar_full;
-    b.followMix = 0; b.sc = 0; b.a = 1; b.bob = 0;
-    var POP = 0.3, FLY_FROM = 0.12, DUR = 0.65;
-    claim(b, tween(DUR, function(p) {
-        var t = p * DUR;
-        b.sc = Ease.outBack(Math.min(1, t / POP));
-        b.followMix = Ease.inOutSine(Math.max(0, Math.min(1, (t - FLY_FROM) / (DUR - FLY_FROM))));
-    }, Ease.linear, 0, function() {
-        // 5: the bar is in the mouth: ask for the bite; closing the mouth takes it
-        b.sc = 1; b.followMix = 1;
-        state = "waitBite";
-        barShownAt = now;
-        slideIn("prompt_take_bite", 0, -0.03, 0.45, 0, 0.7);
-        wait(0.5, function() { setAll("prompt_take_bite", { pulse: 0.035 }); });
-    }));
+    state = "waitBite";
+    log("chunk up (jaw " + Math.round(jaw * 100) + "%)");
+    // 4: the clip carries on: the bar winds up, the chunk snaps off and rises to the mouth (updateChunk)
+    barShownAt = now;
+    // the clip carries on from where it paused, so the GLB's whole break plays as built (wind-up, strain, snap)
+    if (bar3d && bar3d.player) bar3d.player.resumeClip(BAR_CLIP);
     fade("prompt_open_mouth", 0, 0.3, 0);
     wait(0.3, function() { setAll("prompt_open_mouth", { pulse: 0 }); });
     if (isFakeMouth()) wait(2.4, onMouthClosed);
@@ -468,28 +500,31 @@ function onMouthOpened() {
 
 function onMouthClosed() {
     mouthOpen = false;
-    if (state !== "waitBite" || now - barShownAt < 0.3) return;
-    takeBite();
+    tryBite();
+}
+
+// The bite: the chunk goes as soon as the mouth closes again, or when the clip ends - whichever comes first.
+function tryBite() {
+    if (state !== "waitBite" || !bar3d) return;
+    var ended = bar3d.player ? (!bar3d.player.getClipIsPlaying(BAR_CLIP) && now - barShownAt > 0.5) : (now - bar3d.start >= BAR_CLIP_END);
+    ended = (ended || clipTime() >= BAR_CLIP_END - 0.05) && chunkArrived();
+    var snapped = bar3d.snapAt >= 0 && now - bar3d.snapAt >= 0.15;   // (closing the mouth before the snap doesn't bite)
+    if ((!mouthOpen && now - barShownAt >= 0.3 && snapped) || ended) takeBite();
 }
 
 function takeBite() {
     if (state !== "waitBite") return;
     state = "bitten";
     log("bite");
-    // 6: the bite: the hint clears and the bar swaps to the bitten one with a little squash
-    fade("prompt_take_bite", 0, 0.3, 0);
-    wait(0.35, function() { setAll("prompt_take_bite", { pulse: 0 }); });
-    claim(E.bar_full, null);
-    E.bar_full.a = 0; E.bar_full.sc = 1;
-    E.bar_bitten.a = 1;
-    tween(0.35, function(p) { E.bar_bitten.sc = 1 + 0.12 * Math.sin(p * Math.PI); }, Ease.outCubic);
+    // 6: the bite: the chunk disappears (eaten)
+    eatChunk();
     wait(script.biteToSilk, calmDown);
 }
 
 // After the bite the pile thins out: the lower notifications (around the chest, where the headband will float)
 // slide away, the rest stay and buzz less often. The office keeps humming; the chocolate and the song wait for
 // the headband to be put on.
-var CARDS_OUT_AT_BITE = ["card_voice_tadeel", "card_call_rud", "card_reminder_latansa", "card_message_nehtajek", "card_people_dqiqa2"];
+var CARDS_OUT_AT_BITE = ["card2_wenik", "card2_raddi"];
 function calmDown() {
     state = "calm";
     log("calm");
@@ -497,7 +532,7 @@ function calmDown() {
         var n = CARDS_OUT_AT_BITE[i];
         if (E[n] && E[n].a > 0) slideOut(n, 0.6 * sideOf(n), 0, 0.55, 0.05 + i * 0.12);
     }
-    fade("bar_bitten", 0, 0.5, 0.2);
+    hideBar3D(0.5, 0.2);
     nextWiggle = Math.max(nextWiggle, now + 1.5);
     wait(0.6 + 0.12 * CARDS_OUT_AT_BITE.length + script.silkToHeadband, showHeadbandPrompt);
 }
@@ -510,7 +545,7 @@ function silkIn() {
         var n = CARD_ORDER[i];
         if (E[n] && E[n].a > 0) slideOut(n, 0.6 * sideOf(n), 0, 0.55, 0.05 + i * 0.05);
     }
-    // sound: the office and the notifications go quiet, Batwanes Beek pours in with the chocolate
+    // sound: the office and the notifications go quiet, the Galaxy Bride music pours in with the chocolate
     var off = script.officeLoop, mus = script.music;
     if (mus) { mus.fadeInTime = 0; mus.volume = 0; play(mus, -1); }
     tween(script.musicCrossfade, function(p) {
@@ -545,6 +580,119 @@ function onTap(pos) {
     var b = hf.base;
     if (Math.abs(ax - b.cx) > b.hw * 1.6 || Math.abs(ay - b.cy) > b.hh * 1.8) return;
     putOnHeadband();
+}
+
+// ---------- 3D bar ----------
+// Galaxy_Bar_Animated_Optimized.glb: an AnimationPlayer with one clip, "Scene" (3.54 s), with the break built in: the
+// bar swings in (0-1 s), bends a little, its end chunk (Chunk_Pivot) strains at the break line from ~1.67 s, snaps off
+// at CHUNK_SNAP, flips and rises, the bar recoils, and the chunk shrinks a little at the end. The script only steers
+// where the chunk ends up: the mouth. (The previous GLB and its scripted break: Backup/GalaxyController_oldbar_*.)
+var BAR_CLIP = "Scene", BAR_SETTLED = 1.0, BAR_CLIP_END = 3.54;   // seconds into the clip: float-in done / clip end
+var bar3d = null;   // { obj, player, chunk, crumbs[], scale, start, eaten }
+function findIn(obj, test) {
+    if (test(obj)) return obj;
+    for (var i = 0; i < obj.getChildrenCount(); i++) { var r = findIn(obj.getChild(i), test); if (r) return r; }
+    return null;
+}
+function initBar3D() {
+    var o = script.bar3D;
+    if (!o) return;
+    var po = findIn(o, function(x) { return x.getComponent("Component.AnimationPlayer") !== null; });
+    var crumbs = [];
+    for (var i = 1; i <= 3; i++) { var c = findIn(o, function(x) { return x.name === "SM_Galaxy_Crumb_0" + i; }); if (c) crumbs.push(c); }
+    bar3d = { obj: o, player: po ? po.getComponent("Component.AnimationPlayer") : null,
+        chunk: findIn(o, function(x) { return x.name === "Chunk_Pivot"; }), crumbs: crumbs,
+        scale: o.getTransform().getLocalScale(), start: 0, eaten: false, eatStart: -1 };
+    // the chunk's mesh (not keyed by the clip, so it can be moved while the clip plays)
+    bar3d.chunkMesh = bar3d.chunk && bar3d.chunk.getChildrenCount() > 0 ? bar3d.chunk.getChild(0) : null;
+    bar3d.crumbRest = crumbs.map(function(c) { var t = c.getTransform(); return [t.getLocalPosition(), t.getLocalRotation(), t.getLocalScale()]; });
+    if (bar3d.chunkMesh) {
+        var ct = bar3d.chunkMesh.getTransform();
+        bar3d.chunkPos0 = ct.getLocalPosition(); bar3d.chunkRot0 = ct.getLocalRotation(); bar3d.chunkScale0 = ct.getLocalScale();
+        // The two halves were cut from one mesh and share its coordinates, but the GLB has the bar body's node turned
+        // 1.4 degrees and shifted 0.3 mm against the chunk's, which opens a hairline crack along the break. Seat the
+        // chunk exactly on the body (its rest pose under Chunk_Pivot = the body's pose), so before the snap they read
+        // as one unbroken bar; the clip's strain/snap/flip still move it from there.
+        var body = findIn(o, function(x) { return x.name === "Galaxy_Bar"; });
+        if (body && bar3d.chunk) {
+            var pt = bar3d.chunk.getTransform(), bt = body.getTransform();
+            bar3d.chunkPos0 = pt.getInvertedWorldTransform().multiplyPoint(bt.getWorldPosition());
+            bar3d.chunkRot0 = pt.getWorldRotation().invert().multiply(bt.getWorldRotation());
+            ct.setLocalPosition(bar3d.chunkPos0); ct.setLocalRotation(bar3d.chunkRot0);
+        }
+    }
+    resetBar3D();
+}
+function resetBar3D() {
+    if (!bar3d) return;
+    bar3d.obj.enabled = true;   // (an AnimationPlayer on a disabled object can't be driven)
+    if (bar3d.player) bar3d.player.stopClip(BAR_CLIP);
+    bar3d.obj.getTransform().setLocalScale(bar3d.scale);
+    if (bar3d.chunk) { bar3d.chunk.enabled = true; bar3d.chunk.getTransform().setLocalScale(vec3.one()); }
+    if (bar3d.chunkMesh) {
+        var ct = bar3d.chunkMesh.getTransform();
+        bar3d.chunkMesh.enabled = true;
+        ct.setLocalPosition(bar3d.chunkPos0); ct.setLocalRotation(bar3d.chunkRot0); ct.setLocalScale(bar3d.chunkScale0);
+    }
+    bar3d.eatStart = -1;
+    bar3d.snapAt = -1;
+    for (var i = 0; i < bar3d.crumbs.length; i++) {
+        var r = bar3d.crumbRest[i], t = bar3d.crumbs[i].getTransform();
+        bar3d.crumbs[i].enabled = true;
+        t.setLocalPosition(r[0]); t.setLocalRotation(r[1]); t.setLocalScale(r[2]);
+    }
+    bar3d.eaten = false;
+    bar3d.obj.enabled = false;
+}
+// seconds into the bar clip (it pauses while the bar waits for the mouth to open)
+function clipTime() {
+    if (!bar3d) return 0;
+    return bar3d.player ? bar3d.player.getClipCurrentTime(BAR_CLIP) : now - bar3d.start;
+}
+function startBar3D() {
+    if (!bar3d) return;
+    resetBar3D();
+    bar3d.obj.enabled = true;
+    if (bar3d.player) bar3d.player.playClipAt(BAR_CLIP, 0);
+    bar3d.start = now;
+}
+// The chunk: from the snap (CHUNK_SNAP into the clip) it plays the GLB's own break - its flip, its path, its shrink -
+// but its path is blended toward the mouth (chunkEatPoint) over CHUNK_TRAVEL, so it ends exactly there; the bite then
+// shrinks it away.
+var CHUNK_SNAP = 1.92, CHUNK_TRAVEL = 1.4, CHUNK_EAT_DUR = 0.35;
+var CHUNK_CENTER = new vec3(0.066, -0.0003, -0.0022);   // centre of the chunk's geometry, in its mesh space
+function eatChunk() {
+    if (!bar3d || bar3d.eaten) return;
+    bar3d.eaten = true;
+    bar3d.eatStart = now;
+    for (var i = 0; i < bar3d.crumbs.length; i++) bar3d.crumbs[i].enabled = false;
+}
+// has the chunk reached the mouth (and sat there a moment)?
+function chunkArrived() { return !!bar3d && bar3d.snapAt >= 0 && now - bar3d.snapAt >= CHUNK_TRAVEL + 0.4; }
+// runs after the animation update, so it can steer the clip's chunk
+function updateChunk() {
+    if (!bar3d || !bar3d.obj.enabled || !bar3d.chunkMesh || !bar3d.chunkMesh.enabled) return;
+    if (bar3d.snapAt < 0 && clipTime() < CHUNK_SNAP && bar3d.eatStart < 0) return;
+    if (bar3d.snapAt < 0) bar3d.snapAt = now;
+    var tr = bar3d.chunkMesh.getTransform();
+    var hb = script.headBinding.getTransform();
+    // where the GLB has the chunk this frame (the mesh itself isn't keyed, so put it back first), in head space
+    tr.setLocalPosition(bar3d.chunkPos0);
+    var glb = hb.getInvertedWorldTransform().multiplyPoint(tr.getWorldTransform().multiplyPoint(CHUNK_CENTER));
+    var p = Ease.inOutSine(Math.min(1, (now - bar3d.snapAt) / CHUNK_TRAVEL));
+    var target = hb.getWorldTransform().multiplyPoint(vec3.lerp(glb, script.chunkEatPoint, p));
+    var k = 1;
+    if (bar3d.eatStart >= 0) k = 1 - Ease.inCubic(Math.min(1, (now - bar3d.eatStart) / CHUNK_EAT_DUR));
+    tr.setLocalScale(bar3d.chunkScale0.uniformScale(Math.max(0.001, k)));
+    // shift the mesh so its centre sits on the target (its origin isn't at its centre)
+    tr.setWorldPosition(tr.getWorldPosition().add(target.sub(tr.getWorldTransform().multiplyPoint(CHUNK_CENTER))));
+    if (k <= 0.001) bar3d.chunkMesh.enabled = false;
+}
+function hideBar3D(dur, delay) {
+    if (!bar3d) return;
+    var o = bar3d.obj, s0 = bar3d.scale;
+    tween(dur, function(p) { o.getTransform().setLocalScale(s0.uniformScale(Math.max(0.001, 1 - p))); }, Ease.inCubic, delay,
+        function() { o.enabled = false; });
 }
 
 // ---------- 3D headband ----------
@@ -748,9 +896,7 @@ function isFakeMouth() {
 // ---------- events ----------
 var started = false;
 var NAMES = ["office_bg", "silk_choc_bg", "top_gradient", "top_gradient_over", "silk_bottom", "person", "logo",
-    "card_people_dqiqa", "card_message_wenak", "card_calendar_tasleem", "card_reminder_latansa", "card_voice_tadeel",
-    "card_call_rud", "card_message_nehtajek", "card_reminder_meeting", "card_people_dqiqa2",
-    "card_x_wenak_r",
+    "card_people_dqiqa", "card2_yalla", "card2_latansa", "card2_wenik", "card2_raddi",
     "prompt_open_mouth", "prompt_take_bite", "bar_full", "bar_bitten",
     "prompt_headband", "headband_float", "tap_hand", "headband_on", "prompt_time_for_me",
     "pack", "tagline_3ishi", "tagline_3ishi_glow", "tagline_matamtha", "tagline_matamtha_glow"];
@@ -771,11 +917,16 @@ script.createEvent("OnStartEvent").bind(function() {
         };
     }
     makeHeadDepth();
+    initBar3D();
+    initMouth();
     // the soft-contact material reads a render target, which the Scene panel can't draw, so the scene keeps the plain
     // band material (visible while placing it) and the lens swaps this one in
     if (script.headband3D && script.headbandContactMat)
         script.headband3D.getChild(0).getChild(0).getComponent("Component.RenderMeshVisual").mainMaterial = script.headbandContactMat;
     for (var i = 0; i < NAMES.length; i++) initElement(NAMES[i]);
+    // the line after the headband: one of the client's three options
+    var tfm = E.prompt_time_for_me, opts = script.timeForMeTextures;
+    if (tfm && tfm.mat && opts && opts.length > 0) tfm.mat.mainPass.baseTex = opts[Math.max(0, Math.min(opts.length - 1, script.timeForMeOption))];
     if (E.headband_float) {
         // the old headband image's slot: its glow stays (the 3D headband floats in front of it); in the
         // editor comparison mode it shows the old image itself, beside the 3D one
@@ -799,6 +950,8 @@ script.createEvent("UpdateEvent").bind(function() {
     var asp = script.orthoCam.aspect;
     if (Math.abs(asp - aspect) > 0.001) { aspect = asp; layoutAll(); }
     tickTweens();
+    updateMouth();
+    tryBite();
     update3DHeadband();
     vibrateCards();
     faceVis = lerp(faceVis, faceVisible ? 1 : 0, Math.min(1, getDeltaTime() * 10));
@@ -809,10 +962,11 @@ script.createEvent("UpdateEvent").bind(function() {
     }
 });
 
+script.createEvent("LateUpdateEvent").bind(function() { if (started) updateChunk(); });
 script.createEvent("FaceFoundEvent").bind(function() { faceVisible = true; });
 script.createEvent("FaceLostEvent").bind(function() { faceVisible = false; });
-script.createEvent("MouthOpenedEvent").bind(function() { onMouthOpened(); });
-script.createEvent("MouthClosedEvent").bind(function() { onMouthClosed(); });
+script.createEvent("MouthOpenedEvent").bind(function() { if (!script.mouthFaceMesh) onMouthOpened(); });
+script.createEvent("MouthClosedEvent").bind(function() { if (!script.mouthFaceMesh) onMouthClosed(); });
 script.createEvent("TouchStartEvent").bind(function(e) { onTap(e.getTouchPosition()); });
 
 script.reset = function() { mouthOpen = false; startStory(); };

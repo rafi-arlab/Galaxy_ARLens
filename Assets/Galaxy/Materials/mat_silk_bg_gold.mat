@@ -1,0 +1,114 @@
+- !<Material/b77469b4-c291-4769-baaf-7c4b7fed4e14>
+  PackagePath: ""
+  PassesInfo:
+    - !<own> 2c180caa-dd7f-44d0-9d9a-93aafd356668
+- !<PassInfo/2c180caa-dd7f-44d0-9d9a-93aafd356668>
+  CachedProperties:
+    - Port_Depth_N004:
+        typeIdx: 1
+        value: 1.000000
+    - Port_FinalColor1_N004:
+        typeIdx: 5
+        value: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+    - Port_FinalColor2_N004:
+        typeIdx: 5
+        value: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+    - Port_FinalColor3_N004:
+        typeIdx: 5
+        value: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+    - Port_GSplatPointSize_N004:
+        typeIdx: 1
+        value: 0.000000
+    - Port_GSplatRotation_N004:
+        typeIdx: 5
+        value: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}
+    - Port_GSplatScale_N004:
+        typeIdx: 4
+        value: {x: 0.000000, y: 0.000000, z: 0.000000}
+    - Port_PrevWorldPosition_N004:
+        typeIdx: 4
+        value: {x: 0.000000, y: 0.000000, z: 0.000000}
+    - Port_RayDirection_N004:
+        typeIdx: 4
+        value: {x: 0.000000, y: 1.000000, z: 0.000000}
+    - Port_RayOrigin_N004:
+        typeIdx: 4
+        value: {x: 0.000000, y: 0.000000, z: 0.000000}
+    - Port_WorldNormal_N004:
+        typeIdx: 4
+        value: {x: 0.000000, y: 1.000000, z: 0.000000}
+    - Port_WorldPosition_N004:
+        typeIdx: 4
+        value: {x: 0.000000, y: 0.000000, z: 0.000000}
+    - Port_WorldTangent_N004:
+        typeIdx: 4
+        value: {x: 0.000000, y: 0.000000, z: 1.000000}
+  DepthWrite: false
+  DepthTest: false
+  DepthFunction: LessEqual
+  TwoSided: false
+  ColorMask: {x: true, y: true, z: true, w: true}
+  CullMode: Back
+  PolygonOffset: {x: 0.000000, y: 0.000000}
+  FrustumCulling: Auto
+  FrustumCullPad: 0.000000
+  InstanceCount: 1
+  Defines:
+    []
+  BlendMode: Normal
+  Properties:
+    baseTex:
+      typeIdx: 9
+      value:
+        id: 12aa9e1f-e4c7-4ef0-80e5-9b07b6adbef5
+        sampler:
+          filteringMode: Bilinear
+          wrapModeU: ClampToEdge
+          wrapModeV: ClampToEdge
+          wrapModeW: ClampToEdge
+          borderColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+          mipmaps: false
+        type: Texture2D
+    PreviewEnabled:
+      typeIdx: 0
+      value: 0
+    aspect:
+      typeIdx: 1
+      value: 0.562500
+    breathAmount:
+      typeIdx: 1
+      value: 0.350000
+    driftAmount:
+      typeIdx: 1
+      value: 0.350000
+    grain:
+      typeIdx: 1
+      value: 0.000000
+    revealProgress:
+      typeIdx: 1
+      value: 0.000000
+    ribbonAngle:
+      typeIdx: 1
+      value: -0.580000
+    sheenAmount:
+      typeIdx: 1
+      value: 0.450000
+    sheenColor:
+      typeIdx: 5
+      value: {x: 1.000000, y: 0.900000, z: 0.720000, w: 1.000000}
+    sheenSpeed:
+      typeIdx: 1
+      value: 1.000000
+    sheenWidth:
+      typeIdx: 1
+      value: 1.000000
+    waveAmount:
+      typeIdx: 1
+      value: 1.000000
+    waveLength:
+      typeIdx: 1
+      value: 1.000000
+    waveSpeed:
+      typeIdx: 1
+      value: 1.000000
+  Pass: !<reference> 81b14450-92de-4575-8d5c-138d3acb542d

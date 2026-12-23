@@ -27,9 +27,11 @@
   ExportUid: 00000000-0000-0000-0000-000000000000
   PackagePolicy: CanBeUnpacked
   ScriptInputsHidden:
+    bar3D: false
     barWidth: false
     biteToSilk: false
     cardStagger: false
+    chunkEatPoint: false
     debugCompareHeadband: false
     debugFakeMouth: false
     debugLog: false
@@ -45,6 +47,9 @@
     headbandPoint: false
     headbandShadow: false
     headbandWidth: false
+    mouthCloseAt: false
+    mouthFaceMesh: false
+    mouthOpenAt: false
     mouthPoint: false
     music: false
     musicCrossfade: false
@@ -57,6 +62,8 @@
     root: false
     silkToHeadband: false
     timeForMeHold: false
+    timeForMeOption: false
+    timeForMeTextures: false
     vibrateEvery: false
     vibrateStrength: false
     whoosh: false
@@ -75,6 +82,8 @@
       headBinding: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       mouthPoint: !<Vec3> {x: 0.000000, y: 2.500000, z: 9.500000}
       barWidth: !<float> 22.000000
+      chunkEatPoint: !<Vec3> {x: 0.000000, y: 3.000000, z: 9.800000}
+      bar3D: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       headbandPoint: !<Vec3> {x: 0.000000, y: 16.000000, z: 2.000000}
       headband3D: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       headbandShadow: 0.450000
@@ -90,7 +99,13 @@
       pourDuration: 3.500000
       silkToHeadband: 1.800000
       timeForMeHold: 2.600000
+      timeForMeOption: 0
+      timeForMeTextures: !<reference.Texture[]>
+        []
       restartDelay: !<float> 2.000000
+      mouthFaceMesh: !<reference.RenderMesh> 00000000-0000-0000-0000-000000000000
+      mouthOpenAt: 0.650000
+      mouthCloseAt: 0.250000
       officeLoop: !<reference.AudioComponent> 00000000-0000-0000-0000-000000000000
       notifSounds: !<reference.AudioComponent[]>
         []

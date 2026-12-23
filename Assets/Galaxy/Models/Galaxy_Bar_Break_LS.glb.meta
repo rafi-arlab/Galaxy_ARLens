@@ -1,0 +1,423 @@
+- !<AssetImportMetadata/e1ff6a74-a183-43f4-a8d3-fde1f02e855e>
+  ImportedAssetIds:
+    .hidden/Galaxy: !<reference> 9f94cf8d-a527-47aa-af2d-4ca275ceef0a
+    16b528f7ccae7cdc: !<reference> 2716cbf9-cda3-41b4-9aa1-ab95ad97f04c
+    1cb73d99d6439ad6: !<reference> 86f93fd4-4ffa-4888-9ce4-2f2d8f839ed5
+    1d652962c0997fee: !<reference> 4bc80572-d988-4cee-9e98-11a1071626a5
+    26ba073d67b9d0dd: !<reference> 5c3b961d-3e66-4661-9c5f-e1680a541857
+    2fa4dc27afe0e508: !<reference> c5fd2e13-ad67-483b-b555-4568370232c7
+    37b422e10be96d3f: !<reference> 213e9c0c-31d3-451f-bd68-9aa6d964bfd1
+    58ff4aae22518e9a: !<reference> a55e22ba-d459-421f-8e9a-9a56bc6006e9
+    601839bdcc9c3e20: !<reference> 3f56ab39-345a-43af-abee-51b5bef1ab91
+    6042ef42b638d4f4: !<reference> 69389ac4-d1dd-4f6a-8082-a075bb98c751
+    62fa2e6f801415dc: !<reference> 5e1bc862-f6f0-4c34-be42-38b35b54168e
+    657c264db4d38ac9: !<reference> b5f62fa6-b6f1-4799-b964-b740ecc1449e
+    6fd16060b0f93c2e: !<reference> 4be3ec0a-22b4-4167-85e1-8dc604ec75ad
+    84018649d58472e1: !<reference> 5c7ba910-f7bb-436d-acdd-981468afb5fd
+    88ab437fd121cc69: !<reference> 21407a62-520f-47c9-9c41-5d56d0ba151c
+    Animations/GalaxyBreak: !<reference> 0a36c47c-0fdb-49c4-a963-d8ea7e8f0688
+    Materials/Galaxy: !<reference> 61effa95-9203-49b1-839e-a0d2b5bc5d3f
+    Materials/Galaxy.001: !<reference> d1709ba7-13ba-4a91-a6a5-ce3d2f9f507e
+    Materials/Galaxy.001|Galaxy.001|GraphPassInfo: !<reference> 9a3d6fe0-9f47-43c0-8714-bf7d2e11f314
+    Materials/Galaxy|Galaxy|GraphPassInfo: !<reference> 4b2e530c-bd5f-41b3-810f-f55ad7a91641
+    Materials/MAT_Galaxy_BreakFace: !<reference> 575c8256-3fb4-4a39-9fb4-f437605d9d73
+    Materials/MAT_Galaxy_BreakFace|MAT_Galaxy_BreakFace|GraphPassInfo: !<reference> fb0c77e8-74d4-4655-953f-971bd76bfc7e
+    Meshes/SM_Galaxy_Crumb_01: !<reference> 4d39a32c-b78e-420c-8867-f45de1907f34
+    Meshes/SM_Galaxy_Crumb_02: !<reference> 396bc8d3-9c8d-4d25-993f-b091dcc4bee5
+    Meshes/SM_Galaxy_Crumb_03: !<reference> 38f70372-12c5-41e6-b328-24ed8f30a2a9
+    Meshes/cb46dc53_4c80_464c_ac5b_436f4407e3b9: !<reference> ebdffb43-6332-4e4d-8fee-227e581cfa41
+    Meshes/cb46dc53_4c80_464c_ac5b_436f4407e3b9.001: !<reference> 92b8ac96-55ee-4990-828a-020b43a7401d
+    Meshes/cb46dc53_4c80_464c_ac5b_436f4407e3b91: !<reference> cac09c9e-96aa-4dec-9016-7480c873b27e
+    Scene: !<reference> 402b638d-1cd2-4f23-b3d4-2a3464269ba7
+    Textures/galaxy_Base_color-galaxy_Opacity: !<reference> c8dbf790-c09d-492a-bff2-8e1fb3f6a0c2
+    Textures/galaxy_Base_color-galaxy_Opacity1: !<reference> dec4ea6b-48fc-4d24-839c-48051df7446c
+    Textures/galaxy_Metallic-galaxy_Roughness: !<reference> 10e6994b-1424-4114-ae67-3f1765c91a5a
+    Textures/galaxy_Normal: !<reference> a770b53e-c860-40f7-a4ba-a4c7ee2599a0
+    Textures/galaxy_Normal1: !<reference> 705726a9-1c6e-4a99-81d5-7a66d2953247
+    a4cf291e47773748: !<reference> 5c5424d0-5145-478e-8ebd-228056133324
+    aa65b811cd113a3f: !<reference> 1c10e422-69a3-4c68-8df2-7171c39dbaa9
+    bd436ae999a2d81f: !<reference> 4d2c3719-3cdd-4ad7-afad-312b03818dfb
+    c9e3ee29de3c6971: !<reference> 8357beb6-a4ee-4381-a2d9-b7ddec6f15f1
+    dcf90de9546f0e87: !<reference> a29e0cb9-74a9-4902-80a0-8bd44b96dc5f
+    ea64631acc311527: !<reference> 6ea834e3-92ff-4e29-8b6b-8f3540bdc077
+  ImporterName: GltfImporter
+  PrimaryAsset: !<reference> 402b638d-1cd2-4f23-b3d4-2a3464269ba7
+  PackageType: LegacyPackage
+  LegacyPackagePolicy: CanBeUnpackedTransparent
+  ExtraData:
+    {}
+  AssetDataMap:
+    Scene: !<own> bbdd821f-56a4-4baa-800f-2baf1a754eed
+  DependentFiles:
+    []
+  ImporterSettings: !<GltfImporterSettings>
+    UseLegacyImporter: false
+    WithMaterials: true
+    NamingConvention: ByCategorySanitizeV2
+    PersistentIdGenerationAlgorithm: DescriptorBasedV2
+    AnimationCurveOptimization: true
+    CustomAnimationSamplingRate: 30.000000
+    ImportVertexColor: true
+    ImportTangents: true
+    ImportMorphTargetAnimation: true
+    ConvertMetersToCentimeters: true
+    RegenerateTangents: false
+    OptimizeMesh: true
+  CompressionSettings: !<ComplexCompressionSettings>
+    Presets:
+      None Compression: !<FileCompressionSettings>
+        {}
+      Performance Compression: !<PerformanceCompressionSettings>
+        Level: Medium
+        Mipmap: false
+    ExtensionMappings:
+      mesh: None Compression
+      png: Performance Compression
+    Overrides:
+      {}
+- !<RenderMeshVisual/1c10e422-69a3-4c68-720d-8e8e3c624556>
+  PrefabRemaps:
+    []
+  Name: cb46dc53_4c80_464c_ac5b_436f4407e3b9.001
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 61effa95-9203-49b1-839e-a0d2b5bc5d3f
+  Mesh: !<reference> 92b8ac96-55ee-4990-828a-020b43a7401d
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/213e9c0c-31d3-451f-4297-6559269b402e>
+  PrefabRemaps:
+    []
+  Name: SM_Galaxy_Crumb_02
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 575c8256-3fb4-4a39-9fb4-f437605d9d73
+  Mesh: !<reference> 396bc8d3-9c8d-4d25-993f-b091dcc4bee5
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/21407a62-520f-47c9-63be-a2a92f45eae3>
+  PrefabRemaps:
+    []
+  Name: Scenes
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> b5f62fa6-b6f1-4799-469b-48bf133ebb61
+  Components:
+    []
+- !<SceneObject/2716cbf9-cda3-41b4-655e-546a52680fb3>
+  PrefabRemaps:
+    []
+  Name: Bar_Windup
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 3f56ab39-345a-43af-5411-ae4a410e546e
+    - !<own> 4bc80572-d988-4cee-6167-ee5ef8e9d95a
+  Components:
+    []
+- !<SceneObject/3f56ab39-345a-43af-5411-ae4a410e546e>
+  PrefabRemaps:
+    []
+  Name: Bar_Anim
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> a29e0cb9-74a9-4902-7f5f-742bb46923a0
+  Components:
+    []
+- !<SceneObject/4bc80572-d988-4cee-6167-ee5ef8e9d95a>
+  PrefabRemaps:
+    []
+  Name: Chunk_Pivot
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.051000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> a55e22ba-d459-421f-7165-65a9439ff916
+  Components:
+    []
+- !<SceneObject/4be3ec0a-22b4-4167-7a1e-7239fb138a52>
+  PrefabRemaps:
+    []
+  Name: SM_Galaxy_Crumb_02
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.023441, y: 0.041491, z: 0.013158}
+    Rotation: {x: 0.149741, y: -7.874270, z: 14.083749}
+    Scale: {x: 0.300000, y: 0.300000, z: 0.300000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 213e9c0c-31d3-451f-4297-6559269b402e
+- !<RenderMeshVisual/4d2c3719-3cdd-4ad7-5052-ced4fc7e7204>
+  PrefabRemaps:
+    []
+  Name: SM_Galaxy_Crumb_01
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 575c8256-3fb4-4a39-9fb4-f437605d9d73
+  Mesh: !<reference> 4d39a32c-b78e-420c-8867-f45de1907f34
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/5c3b961d-3e66-4661-63a0-1e97f5abe7a8>
+  PrefabRemaps:
+    []
+  Name: Galaxy_Bar_Break_LS
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 100.000000, y: 100.000000, z: 100.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 21407a62-520f-47c9-63be-a2a92f45eae3
+  Components:
+    []
+- !<SceneObject/5c5424d0-5145-478e-7142-dd7fa9ecccdb>
+  PrefabRemaps:
+    []
+  Name: Bar_Entrance
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -0.143773, y: -0.023163, z: -0.018378}
+    Rotation: {x: 0.000000, y: 0.000000, z: -32.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 5c7ba910-f7bb-436d-5322-67eb97504a02
+  Components:
+    []
+- !<SceneObject/5c7ba910-f7bb-436d-5322-67eb97504a02>
+  PrefabRemaps:
+    []
+  Name: GalaxyBar_ROOT
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 72.000000, y: -0.000000, z: 55.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 2716cbf9-cda3-41b4-655e-546a52680fb3
+  Components:
+    []
+- !<RenderMeshVisual/5e1bc862-f6f0-4c34-41bd-c74ca4abe971>
+  PrefabRemaps:
+    []
+  Name: SM_Galaxy_Crumb_03
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 575c8256-3fb4-4a39-9fb4-f437605d9d73
+  Mesh: !<reference> 38f70372-12c5-41e6-b328-24ed8f30a2a9
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/69389ac4-d1dd-4f6a-7f7d-5f8a446738ae>
+  PrefabRemaps:
+    []
+  Name: cb46dc53_4c80_464c_ac5b_436f4407e3b9
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 61effa95-9203-49b1-839e-a0d2b5bc5d3f
+  Mesh: !<reference> ebdffb43-6332-4e4d-8fee-227e581cfa41
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/6ea834e3-92ff-4e29-7494-70cabf423f88>
+  PrefabRemaps:
+    []
+  Name: SM_Galaxy_Crumb_03
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.027907, y: 0.038219, z: 0.015049}
+    Rotation: {x: 0.661952, y: -14.020080, z: 11.026686}
+    Scale: {x: 0.300000, y: 0.300000, z: 0.300000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 5e1bc862-f6f0-4c34-41bd-c74ca4abe971
+- !<RenderMeshVisual/8357beb6-a4ee-4381-5d26-48221390ea0e>
+  PrefabRemaps:
+    []
+  Name: cb46dc53_4c80_464c_ac5b_436f4407e3b9
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> d1709ba7-13ba-4a91-a6a5-ce3d2f9f507e
+  Mesh: !<reference> cac09c9e-96aa-4dec-9016-7480c873b27e
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<AnimationPlayer/86f93fd4-4ffa-4888-631b-d0d2707c612a>
+  PrefabRemaps:
+    []
+  Name: component_6
+  Enabled: true
+  Autoplay: true
+  ClipRangeType: Frames
+  AnimationClips:
+    - !<AnimationClip>
+      AnimationAsset: !<reference> 0a36c47c-0fdb-49c4-a963-d8ea7e8f0688
+      Name: GalaxyBreak
+      Weight: 1.000000
+      PlaybackSpeed: 1.000000
+      Begin: 0.000000
+      End: 4.500000
+      Offset: 0.000000
+      Reversed: false
+      Disabled: false
+      BlendMode: Default
+      ScaleMode: Multiply
+      PlaybackMode: Loop
+- !<SceneObject/a29e0cb9-74a9-4902-7f5f-742bb46923a0>
+  PrefabRemaps:
+    []
+  Name: cb46dc53_4c80_464c_ac5b_436f4407e3b9
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -0.004759, y: 0.008627, z: 0.003110}
+    Rotation: {x: 0.000000, y: -0.000000, z: 1.400010}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 69389ac4-d1dd-4f6a-7f7d-5f8a446738ae
+    - !<own> 8357beb6-a4ee-4381-5d26-48221390ea0e
+- !<SceneObject/a55e22ba-d459-421f-7165-65a9439ff916>
+  PrefabRemaps:
+    []
+  Name: cb46dc53_4c80_464c_ac5b_436f4407e3b9.001
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -0.055547, y: 0.008741, z: 0.003110}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 1c10e422-69a3-4c68-720d-8e8e3c624556
+- !<SceneObject/b5f62fa6-b6f1-4799-469b-48bf133ebb61>
+  PrefabRemaps:
+    []
+  Name: Scene
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 5c5424d0-5145-478e-7142-dd7fa9ecccdb
+    - !<own> c5fd2e13-ad67-483b-4aaa-ba97c8fdcd38
+    - !<own> 4be3ec0a-22b4-4167-7a1e-7239fb138a52
+    - !<own> 6ea834e3-92ff-4e29-7494-70cabf423f88
+  Components:
+    - !<own> 86f93fd4-4ffa-4888-631b-d0d2707c612a
+- !<ObjectPrefabAssetData/bbdd821f-56a4-4baa-800f-2baf1a754eed>
+  Prototype: !<ObjectOwner/435226bb-310a-46a8-aeef-e398ee2a6f3e>
+    PackagePath: ""
+    objects:
+      - !<own> 5c3b961d-3e66-4661-63a0-1e97f5abe7a8
+- !<SceneObject/c5fd2e13-ad67-483b-4aaa-ba97c8fdcd38>
+  PrefabRemaps:
+    []
+  Name: SM_Galaxy_Crumb_01
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.024047, y: 0.041338, z: 0.012719}
+    Rotation: {x: -13.271055, y: 12.699328, z: 1.009537}
+    Scale: {x: 0.300000, y: 0.300000, z: 0.300000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 4d2c3719-3cdd-4ad7-5052-ced4fc7e7204

@@ -27,7 +27,7 @@ metaInfo:
     - Mobile
     - CameraKit
   platformBundlesEnabled: false
-  iconHash: 32b7c9879a6477b42f54ebe3ba047a45
+  iconHash: c063c220d3abd7aa0eb5805902797361
   videoPreviewHash: ""
   fromTemplateName: Default
   fromTemplateUrl: Lens Studio 5.16.1.25112007
